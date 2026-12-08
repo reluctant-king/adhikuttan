@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anandhu &amp; Lakshmi  — Wedding Invitation | 27 March 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Malayalam:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+  .falling-petal{
+    background:radial-gradient(ellipse at 30% 25%,#fff3f6 0%,#f4a3ba 42%,#b9466a 100%)!important;
+    box-shadow:0 2px 4px rgba(70,15,30,.3);
+  }
+  #hero svg.overflow-visible,.sway-mango,.breeze-banana-left,.breeze-banana-right{filter:drop-shadow(2px 5px 5px rgba(44,24,20,.28))}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+(function () {
+  'use strict';
+  let sd = 11; const R = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+
+  /* ---------- shared gradients & filters (lighting, not outlines) ---------- */
+  const stops = a => a.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('');
+  const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gBrassH">${stops([[0,'#5c3d0e'],[.22,'#d9b04a'],[.42,'#fff3b8'],[.62,'#c9972c'],[1,'#4f330b']])}</linearGradient>
+  <linearGradient id="gBrassV" x1="0" y1="0" x2="0" y2="1">${stops([[0,'#f2d675'],[.5,'#b8862d'],[1,'#6b4710']])}</linearGradient>
+  <linearGradient id="gLeaf">${stops([[0,'#365a1a'],[.5,'#7fa949'],[1,'#2f4f16']])}</linearGradient>
+  <linearGradient id="gBLeaf">${stops([[0,'#3f6a1e'],[.45,'#8fba52'],[1,'#335a17']])}</linearGradient>
+  <linearGradient id="gStalk">${stops([[0,'#46701f'],[.45,'#a4c862'],[1,'#3f661c']])}</linearGradient>
+  <linearGradient id="gBlossom" x1="0" y1="0" x2="1" y2="1">${stops([[0,'#d9577f'],[.5,'#8f1f48'],[1,'#4e0f26']])}</linearGradient>
+  <radialGradient id="gMango" cx=".35" cy=".3" r=".85">${stops([[0,'#dbe98f'],[.45,'#84ac3b'],[1,'#37591a']])}</radialGradient>
+  <linearGradient id="gPetal" x1="0" y1="1" x2="0" y2="0">${stops([[0,'#fff4f6'],[.35,'#f7b6c7'],[1,'#d1507a']])}</linearGradient>
+  <linearGradient id="gConch" x1="0" y1="0" x2="1" y2="1">${stops([[0,'#fffaf0'],[.55,'#ecdcc5'],[1,'#a89073']])}</linearGradient>
+  <radialGradient id="gCoco" cx=".35" cy=".3" r=".8">${stops([[0,'#b68d58'],[.6,'#6b4a24'],[1,'#33200c']])}</radialGradient>
+  <radialGradient id="gFlame" cx=".5" cy=".75" r=".6">${stops([[0,'#fffbe0'],[1,'#ffd34d']])}</radialGradient>
+  <radialGradient id="gGlow">${stops([[0,'rgba(255,200,90,.55)'],[1,'rgba(255,200,90,0)']])}</radialGradient>
+  <filter id="fOrg" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+  </defs></svg>`;
+  document.body.insertAdjacentHTML('afterbegin', defs);
+
+  /* ---------- building blocks ---------- */
+  function leaf(x, y, L, W, a, f, vn) {
+    vn = vn || 8; let v = '';
+    for (let i = 1; i <= vn; i++) {
+      const t = i / (vn + 1), yy = -L * t, w = W * Math.sin(Math.PI * t) * .92;
+      v += `M0 ${yy}L${w} ${yy - L * .08}M0 ${yy}L${-w} ${yy - L * .08}`;
+    }
+    return `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C${W} ${-L*.25} ${W*.9} ${-L*.8} 0 ${-L}C${-W*.9} ${-L*.8} ${-W} ${-L*.25} 0 0Z" fill="url(#${f || 'gLeaf'})"/><path d="M0 0V${-L}" stroke="#d8eaa8" stroke-opacity=".65" stroke-width="1.2"/><path d="${v}" stroke="#d8eaa8" stroke-opacity=".32" stroke-width=".6" fill="none"/></g>`;
+  }
+  function mari(x, y, r) {
+    let s = '';
+    [[10, 1, '#f59e0b'], [7, .68, '#fb923c'], [5, .4, '#fcd34d']].forEach(([n, k, c], j) => {
+      for (let i = 0; i < n; i++)
+        s += `<ellipse cx="${x}" cy="${y - r*k*.55}" rx="${r*.3}" ry="${r*k*.55}" transform="rotate(${i*360/n + j*17} ${x} ${y})" fill="${c}" stroke="#92400e" stroke-opacity=".3" stroke-width=".35"/>`;
+    });
+    return s + `<circle cx="${x}" cy="${y}" r="${r*.16}" fill="#7c2d12"/>`;
+  }
+  const mango = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 0C-16 8-20 36-8 52C2 62 18 52 17 30C16 14 8 4 0 0Z" fill="url(#gMango)"/><path d="M-9 14C-12 26-10 40-5 47" stroke="#eaf6b4" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0 0L2 -6" stroke="#5a4a1a" stroke-width="2"/></g>`;
+  function strand(x, n) {
+    let s = `<line x1="${x}" y1="12" x2="${x}" y2="${26 + n*13}" stroke="#8a6a2a" stroke-width="1"/>`;
+    for (let i = 0; i < n; i++) s += mari(x, 28 + i*13, 7.5);
+    return s + mango(x, 26 + n*13);
+  }
+  const bell = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-12 0C-12 -12-7 -17 0 -17C7 -17 12 -12 12 0L16 5H-16Z" fill="url(#gBrassH)"/><ellipse cx="0" cy="5" rx="16" ry="2.4" fill="#7a5314"/><path d="M-6 -4C-6 -9-3 -12 0 -13" stroke="#fff6cf" stroke-opacity=".8" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="0" cy="8" r="2.8" fill="url(#gBrassV)"/></g>`;
+  function lotus(x, y, s) {
+    const p = 'M0 0C-10 -10-10 -32 0 -46C10 -32 10 -10 0 0Z'; let b = '';
+    [-72, 72, -48, 48, -24, 24, 0].forEach(a => b += `<path transform="rotate(${a})" d="${p}" fill="url(#gPetal)" stroke="#b4476a" stroke-opacity=".25" stroke-width=".6"/>`);
+    [-36, 0, 36].forEach(a => b += `<path transform="rotate(${a}) scale(.75)" d="${p}" fill="url(#gPetal)" stroke="#b4476a" stroke-opacity=".2" stroke-width=".6"/>`);
+    b += '<ellipse cy="-6" rx="6" ry="4" fill="#f4b73c"/>';
+    return `<g transform="translate(${x} ${y}) scale(${s})"><g class="lotus-breathe">${b}</g></g>`;
+  }
+
+  /* ---------- 1. top-left: mango leaves, marigold strands, raw mangoes ---------- */
+  let m = '<path d="M-14 11Q80 24 172 6" stroke="#3d2916" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-14 9Q80 22 172 4" stroke="#8a6a44" stroke-width="1.5" fill="none" opacity=".7"/>';
+  for (let i = 0; i < 9; i++) m += leaf(8 + i*20, 14, 85 + R()*45, 15 + R()*5, 180 + (R()*40 - 20) + (i - 4)*3, 'gLeaf');
+  m += strand(30, 6) + strand(78, 10) + strand(128, 5);
+  document.querySelector('svg.sway-mango').innerHTML = m;
+
+  /* ---------- 2. top-right: brass chains, conch, marigold ring, bells ---------- */
+  const chain = (x, h) => `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="#b8862d" stroke-width="2" stroke-dasharray="5 2.5"/>`;
+  const conch = `<g transform="translate(130 134)"><path d="M-6 -30C14 -34 30 -18 26 4C23 20 8 34 -4 44C-8 28-26 22-28 4C-30 -14-20 -28-6 -30Z" fill="url(#gConch)"/><path d="M-24 -4C-10 -12 8 -12 22 -2M-24 8C-10 0 8 0 20 10M-18 20C-8 14 4 14 14 22" stroke="#9c866b" stroke-opacity=".6" fill="none" stroke-width="1.2"/><path d="M-6 -30C-2 -38 8 -42 12 -38" stroke="#b79f84" fill="none" stroke-width="3" stroke-linecap="round"/><ellipse cx="8" cy="-14" rx="5" ry="10" transform="rotate(30 8 -14)" fill="#fff" opacity=".45"/></g>`;
+  let ring = '';
+  for (let i = 0; i < 14; i++) { const a = i*Math.PI*2/14; ring += mari(226 + Math.cos(a)*27, 142 + Math.sin(a)*27, 8.5); }
+  document.querySelector('div.fixed.top-0.right-0 svg').innerHTML =
+    `<g class="swing-brass-left">${chain(114,100)}${chain(146,100)}<ellipse cx="130" cy="100" rx="28" ry="7" fill="url(#gBrassH)"/>${conch}${bell(130,196,1.1)}</g>` +
+    `<g class="swing-brass-right">${chain(210,142)}${chain(242,142)}${ring}<circle cx="226" cy="142" r="16" fill="url(#gBrassH)"/>${lotus(226,152,.42)}${bell(226,214,1.1)}</g>`;
+
+  /* ---------- 3. bottom corners: banana trees ---------- */
+  function banana() {
+    let s = '<path d="M48 280C50 200 52 130 55 64L63 64C62 130 60 200 62 280Z" fill="url(#gStalk)"/>';
+    for (let y = 90; y < 270; y += 22) s += `<path d="M50 ${y}Q56 ${y+4} 62 ${y}" stroke="#2f4d14" stroke-opacity=".45" fill="none"/>`;
+    s += '<g filter="url(#fOrg)">';
+    [[-8,66,120],[-55,74,115],[-95,100,105],[62,92,110],[100,130,100]].forEach(([a,y,L]) => s += leaf(57, y, L, 26, a, 'gBLeaf', 14));
+    s += '</g><path d="M60 112Q82 122 84 156" stroke="#4d6b22" stroke-width="3.5" fill="none"/>';
+    for (let k = 0; k < 5; k++) s += `<path d="M${76+k*4} 152q${-3+k*2} 14 ${-1+k} 26" stroke="#c4c734" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M${75+k*4} 154q${-3+k*2} 12 ${-1+k} 22" stroke="#eef08a" stroke-opacity=".7" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+    return s + '<path d="M84 176C74 186 74 206 84 220C94 206 94 186 84 176Z" fill="url(#gBlossom)"/><path d="M84 178C80 190 80 206 84 216M84 178C88 190 88 206 84 216" stroke="#f5a3bc" stroke-opacity=".35" fill="none"/>';
+  }
+  document.querySelector('.breeze-banana-left').innerHTML = banana();
+  document.querySelector('.breeze-banana-right').innerHTML = `<g transform="translate(240 0) scale(-1 1)">${banana()}</g>`;
+
+  /* ---------- 4. hero altar: nilavilakku pair + poornakumbham ---------- */
+  function lamp(x) {
+    let f = '';
+    [-15, 0, 15].forEach((d, i) => { const h = i === 1 ? 1.15 : .9;
+      f += `<g transform="translate(${d} 20) scale(${h})"><g class="lamp-flame"><path d="M0 0C-7 -6-6 -18 0 -30C6 -18 7 -6 0 0Z" fill="#ff9f1c"/><path d="M0 -1C-3 -5-2 -13 0 -20C2 -13 3 -5 0 -1Z" fill="url(#gFlame)"/></g></g>`; });
+    const knobs = [56, 84, 108].map((y, i) => `<ellipse cx="0" cy="${y}" rx="${11+i}" ry="4" fill="url(#gBrassH)"/>`).join('');
+    return `<g transform="translate(${x} 110)"><circle r="54" fill="url(#gGlow)" class="lamp-glow"/><ellipse cy="140" rx="38" ry="9" fill="url(#gBrassH)"/><path d="M-26 138C-22 124-10 118 0 118C10 118 22 124 26 138Z" fill="url(#gBrassH)"/><rect x="-5" y="34" width="10" height="86" fill="url(#gBrassH)"/>${knobs}<path d="M-32 26Q0 46 32 26L26 17H-26Z" fill="url(#gBrassV)"/><ellipse cy="17" rx="26" ry="4.5" fill="#f3d97c"/><ellipse cy="18" rx="20" ry="2.6" fill="#8a5a12" opacity=".6"/>${f}</g>`;
+  }
+  let kal = '<g transform="translate(300 172)"><ellipse cy="88" rx="70" ry="9" fill="#2c1814" opacity=".22"/>';
+  [-52, -26, 0, 26, 52].forEach(a => kal += leaf(0, -26, 58, 12, a, 'gLeaf', 7));
+  kal += `<circle cy="-54" r="17" fill="url(#gCoco)"/><path d="M-6 -66Q0 -72 6 -66M-9 -62Q0 -70 9 -62" stroke="#2e1d0c" fill="none"/><ellipse cx="-6" cy="-60" rx="4" ry="6" fill="#fff" opacity=".18"/>` +
+    `<path d="M-34 -12C-70 4-76 56-48 82C-26 90 26 90 48 82C76 56 70 4 34 -12Z" fill="url(#gBrassH)"/><path d="M-57 26Q0 38 57 26M-54 36Q0 48 54 36" stroke="#6b4710" stroke-opacity=".6" fill="none" stroke-width="1.6"/>` +
+    `<path d="M-28 -12L-34 -26H34L28 -12Z" fill="url(#gBrassH)"/><path d="M-30 -14Q0 -8 30 -14" stroke="#8f1d2c" stroke-width="4" fill="none"/></g>`;
+  let petals = '';
+  [[122,252,-18],[202,255,14],[262,257,-8],[342,257,12],[405,254,-22],[482,251,16]].forEach(([x,y,a]) => petals += `<ellipse cx="${x}" cy="${y}" rx="6" ry="3" transform="rotate(${a} ${x} ${y})" fill="url(#gPetal)"/>`);
+  document.querySelector('#hero svg.overflow-visible').innerHTML =
+    `<ellipse cx="300" cy="258" rx="270" ry="14" fill="#6b4710" opacity=".16"/>${lamp(152)}${lamp(448)}${kal}${lotus(92,246,.55)}${lotus(508,246,.55)}${petals}`;
+})();
+});
+</script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F6F1E6',
+            parchmentDark: '#ECE3D0',
+            maroon: '#6E1B24',
+            maroonDeep: '#4B1017',
+            brass: '#B8862D',
+            gold: '#D4AF37',
+            lotus: '#E07A96',
+            lotusSoft: '#F3B6C6',
+            ink: '#2C1814',
+            inkMuted: '#685046',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sacred: ['"Cinzel Decorative"', '"Cinzel"', 'Georgia', 'serif'],
+            malayalam: ['"Noto Serif Malayalam"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Textured ivory/cream handmade paper surface */
+    body {
+      background-color: #F6F1E6;
+      color: #2C1814;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(224, 122, 150, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(184, 134, 45, 0.1) 0%, transparent 50%);
+    }
+
+    /* Subtle handmade paper SVG grain overlay */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.28;
+      mix-blend-mode: multiply;
+    }
+
+    /* Warm gold border frame */
+    .gold-viewport-frame {
+      position: fixed;
+      inset: 8px;
+      border: 1px solid rgba(184, 134, 45, 0.28);
+      border-radius: 18px;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Sway & swing animations for traditional hangings and foliage */
+    @keyframes gentleSwayLeft {
+      0%, 100% {
+        transform: rotate(-1.5deg);
+      }
+      50% {
+        transform: rotate(2.1deg);
+      }
+    }
+
+    @keyframes gentleSwingRightA {
+      0%, 100% {
+        transform: rotate(1.7deg);
+      }
+      50% {
+        transform: rotate(-2.1deg);
+      }
+    }
+
+    @keyframes gentleSwingRightB {
+      0%, 100% {
+        transform: rotate(-1.9deg);
+      }
+      50% {
+        transform: rotate(1.8deg);
+      }
+    }
+
+    @keyframes bananaBreeze {
+      0%, 100% {
+        transform: rotate(-1.1deg) translateY(0px);
+      }
+      50% {
+        transform: rotate(1.5deg) translateY(-2px);
+      }
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% {
+        transform: scaleX(1) scaleY(1) rotate(-1deg);
+        opacity: 0.96;
+      }
+      25% {
+        transform: scaleX(0.92) scaleY(1.09) rotate(1.6deg);
+        opacity: 1;
+      }
+      50% {
+        transform: scaleX(1.06) scaleY(0.95) rotate(-1.8deg);
+        opacity: 0.92;
+      }
+      75% {
+        transform: scaleX(0.95) scaleY(1.06) rotate(1deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes flameGlowPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: scale(1.24);
+        opacity: 0.75;
+      }
+    }
+
+    @keyframes lotusBreathe {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.04);
+      }
+    }
+
+    /* Drifting rose and lotus petals with 3D tumble */
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.88;
+      }
+      50% {
+        transform: translate3d(var(--drift-x, 38px), 48vh, 0) rotateX(160deg) rotateY(120deg) rotateZ(180deg);
+        opacity: 0.82;
+      }
+      88% {
+        opacity: 0.72;
+      }
+      100% {
+        transform: translate3d(calc(var(--drift-x, 38px) * -0.5), 106vh, 0) rotateX(320deg) rotateY(240deg) rotateZ(360deg);
+        opacity: 0;
+      }
+    }
+
+    .sway-mango {
+      transform-origin: 18% 0%;
+      animation: gentleSwayLeft 6.5s ease-in-out infinite;
+    }
+
+    .swing-brass-left {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: gentleSwingRightA 5.4s ease-in-out infinite;
+    }
+
+    .swing-brass-right {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: gentleSwingRightB 6.1s ease-in-out infinite;
+    }
+
+    .breeze-banana-left {
+      transform-origin: 25% 100%;
+      animation: bananaBreeze 7.2s ease-in-out infinite;
+    }
+
+    .breeze-banana-right {
+      transform-origin: 75% 100%;
+      animation: bananaBreeze 7.6s ease-in-out infinite reverse;
+    }
+
+    .lamp-flame {
+      transform-box: fill-box;
+      transform-origin: 50% 90%;
+      animation: flameFlicker 1.85s ease-in-out infinite;
+    }
+
+    .lamp-glow {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: flameGlowPulse 2.7s ease-in-out infinite;
+    }
+
+    .lotus-breathe {
+      transform-box: fill-box;
+      transform-origin: 50% 75%;
+      animation: lotusBreathe 4.5s ease-in-out infinite;
+    }
+
+    /* Scroll reveal states */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .falling-petal {
+      position: fixed;
+      top: -8vh;
+      pointer-events: none;
+      z-index: 35;
+      will-change: transform, opacity;
+      animation-name: petalFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    /* Kasavu border accent */
+    .kasavu-divider {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #B8862D 20%, #D4AF37 50%, #B8862D 80%, transparent);
+    }
+
+    .wedding-opening {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 246, 221, 0.96), transparent 42%),
+        linear-gradient(145deg, #6E1B24, #3B1017);
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    .wedding-opening.is-dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .opening-card {
+      position: relative;
+      width: min(100%, 480px);
+      height: min(620px, calc(100dvh - 48px));
+      min-height: min(480px, calc(100dvh - 48px));
+      perspective: 1800px;
+      filter: drop-shadow(0 28px 55px rgba(20, 5, 6, 0.42));
+    }
+
+    .opening-inside,
+    .opening-cover {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .opening-inside {
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(224, 122, 150, 0.13), transparent 40%),
+        #F6F1E6;
+    }
+
+    .opening-cover {
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      padding: 30px 26px;
+      text-align: center;
+      overflow-y: auto;
+      transform-origin: left center;
+      backface-visibility: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.65), transparent 44%),
+        repeating-linear-gradient(45deg, rgba(184, 134, 45, 0.025) 0 2px, transparent 2px 6px),
+        #F6F1E6;
+      transition: transform 1.15s cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+
+    .opening-card.is-opening .opening-cover {
+      transform: rotateY(-155deg);
+    }
+
+    .opening-cover::before,
+    .opening-cover::after {
+      position: absolute;
+      content: '';
+      pointer-events: none;
+      border: 1px solid rgba(184, 134, 45, 0.48);
+      border-radius: 14px;
+    }
+
+    .opening-cover::before {
+      inset: 12px;
+    }
+
+    .opening-cover::after {
+      inset: 18px;
+      border-style: dashed;
+      border-color: rgba(184, 134, 45, 0.3);
+    }
+
+    .opening-cover-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .visually-hidden-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+      border: 0;
+    }
+
+    .wedding-photo {
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+
+    .photo-preview-button:hover .wedding-photo,
+    .photo-preview-button:focus-visible .wedding-photo {
+      transform: scale(1.035);
+    }
+
+    #photo-lightbox-image {
+      max-height: min(82vh, 900px);
+      max-width: min(92vw, 1100px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .opening-cover,
+      .wedding-opening {
+        transition-duration: 0.01ms;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-lotus/30 selection:text-maroonDeep">
+  <div id="wedding-opening" class="wedding-opening" role="dialog" aria-modal="true" aria-labelledby="opening-title">
+    <div id="opening-card" class="opening-card">
+      <div class="opening-inside">
+        <div>
+          <p class="font-sacred text-xs tracking-[0.24em] uppercase text-brass">With the blessings of our families</p>
+          <div class="kasavu-divider w-32 mx-auto my-5 rounded-full"></div>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold text-maroon">A day to remember</h2>
+          <p class="font-display italic text-xl text-inkMuted mt-3">We would be delighted to celebrate with you.</p>
+        </div>
+      </div>
+      <div class="opening-cover">
+        <div class="opening-cover-content">
+          <p class="font-malayalam text-lg text-maroon font-semibold">ശ്രീ ഗുരുഭ്യോ നമഃ</p>
+          <p class="font-sacred text-[11px] tracking-[0.2em] uppercase text-brass mt-2">Together with their families</p>
+          <div class="kasavu-divider w-28 mx-auto my-5 rounded-full"></div>
+          <h1 id="opening-title" class="font-display text-4xl sm:text-5xl font-bold text-maroon leading-tight">
+            Anandhu <span class="font-sacred text-brass">&amp;</span><br />Lakshmi 
+          </h1>
+          <p class="font-sacred text-xs tracking-[0.18em] text-ink mt-4">27 March 2027 · Neendoor</p>
+          <label for="music-file-input" class="inline-flex items-center gap-2 mt-7 px-4 py-2 rounded-full border border-brass/50 bg-white/75 text-maroon text-xs font-medium cursor-pointer hover:bg-white">
+            <span aria-hidden="true">♫</span> Add your wedding song
+          </label>
+          <p id="opening-media-status" class="min-h-5 text-[11px] text-inkMuted mt-2" aria-live="polite">Music is optional. Choose a song, then open your invitation.</p>
+          <button id="open-invitation-btn" type="button" class="block mx-auto mt-5 px-7 py-3 rounded-full bg-maroon text-parchment text-sm font-medium tracking-wide shadow-md hover:bg-maroonDeep transition-colors">
+            Open Invitation
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle SVG Handmade Paper Texture Filter -->
+  <svg class="paper-grain-overlay w-full h-full" aria-hidden="true">
+    <filter id="handmade-paper-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.22" />
+      </feComponentTransfer>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#handmade-paper-filter)" />
+  </svg>
+
+  <!-- Delicate Warm Gold Border Frame -->
+  <div class="gold-viewport-frame" aria-hidden="true"></div>
+
+  <!-- Ambient Falling Petals Container (populated by JS) -->
+  <div id="petal-layer" aria-hidden="true" class="fixed inset-0 pointer-events-none z-30 overflow-hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP CORNERS: SWAYING MANGO LEAVES & MARIGOLD (TOP-LEFT) & SHANKHU/LOTUS -->
+  <!-- ===================================================================== -->
+  <div class="pointer-events-none fixed top-0 left-0 z-20 w-36 sm:w-52 md:w-64 lg:w-72">
+    <svg viewBox="0 0 280 340" class="w-full h-auto sway-mango drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top branch & lush glossy green mango leaves (Maavila) -->
+      <path d="M-10 12 Q75 18 155 6" stroke="#4F6D2C" stroke-width="5" stroke-linecap="round" />
+      <path d="M35 14 Q20 75 5 128 Q42 92 55 18 Z" fill="#5D8233" />
+      <path d="M58 15 Q52 88 44 148 Q75 102 78 18 Z" fill="#4B6E27" />
+      <path d="M82 14 Q92 84 96 138 Q112 90 102 15 Z" fill="#688F3A" />
+      <path d="M106 12 Q132 68 152 108 Q152 62 126 12 Z" fill="#55792E" />
+      <path d="M126 10 Q168 48 198 76 Q184 36 146 9 Z" fill="#6B933D" />
+      <!-- Leaf midribs -->
+      <path d="M36 16 Q21 72 8 122" stroke="#96B85C" stroke-width="1.2" stroke-linecap="round" />
+      <path d="M59 17 Q54 84 47 142" stroke="#96B85C" stroke-width="1.2" stroke-linecap="round" />
+      <path d="M83 16 Q91 80 95 132" stroke="#96B85C" stroke-width="1.2" stroke-linecap="round" />
+
+      <!-- Marigold toran garlands (Chendumalli) & three hanging raw mangoes -->
+      <!-- Strand 1 (Left mango) -->
+      <line x1="28" y1="16" x2="28" y2="115" stroke="#B8862D" stroke-width="1.6" stroke-dasharray="3 2" />
+      <circle cx="28" cy="48" r="7.5" fill="#F39C12" />
+      <circle cx="28" cy="48" r="4" fill="#E67E22" />
+      <circle cx="28" cy="64" r="8" fill="#F5B041" />
+      <circle cx="28" cy="64" r="4.2" fill="#D35400" />
+      <circle cx="28" cy="80" r="7.5" fill="#F39C12" />
+      <circle cx="28" cy="96" r="7" fill="#F5B041" />
+      <!-- Raw Mango 1 -->
+      <path d="M28 104 C12 114 10 148 25 162 C36 171 45 156 42 134 C40 118 33 108 28 104 Z" fill="#6E9E36" stroke="#4D7521" stroke-width="1.5" />
+      <path d="M22 116 C16 128 16 146 24 155" stroke="#A7CE6A" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+
+      <!-- Strand 2 (Center-left lower mango) -->
+      <line x1="68" y1="16" x2="68" y2="165" stroke="#B8862D" stroke-width="1.6" stroke-dasharray="3 2" />
+      <circle cx="68" cy="54" r="7.5" fill="#F5B041" />
+      <circle cx="68" cy="70" r="8" fill="#F39C12" />
+      <circle cx="68" cy="86" r="7.5" fill="#F5B041" />
+      <circle cx="68" cy="102" r="8" fill="#E67E22" />
+      <circle cx="68" cy="118" r="7.5" fill="#F5B041" />
+      <circle cx="68" cy="134" r="7" fill="#F39C12" />
+      <circle cx="68" cy="148" r="6.5" fill="#F5B041" />
+      <!-- Raw Mango 2 -->
+      <path d="M68 155 C50 166 48 204 65 220 C78 231 89 214 85 188 C82 170 74 160 68 155 Z" fill="#689932" stroke="#476D1D" stroke-width="1.5" />
+      <path d="M61 169 C55 184 55 202 64 212" stroke="#A7CE6A" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+
+      <!-- Strand 3 (Right mango) -->
+      <line x1="112" y1="14" x2="112" y2="102" stroke="#B8862D" stroke-width="1.6" stroke-dasharray="3 2" />
+      <circle cx="112" cy="42" r="7" fill="#F39C12" />
+      <circle cx="112" cy="57" r="7.5" fill="#F5B041" />
+      <circle cx="112" cy="72" r="7" fill="#E67E22" />
+      <circle cx="112" cy="86" r="6.5" fill="#F5B041" />
+      <!-- Raw Mango 3 -->
+      <path d="M112 93 C97 103 95 135 109 149 C120 158 129 143 126 121 C124 106 117 97 112 93 Z" fill="#72A339" stroke="#4D7521" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <!-- Top-Right Ornate Antique Brass Shankhu (Conch) & Marigold-Cradled Lotus Hangings -->
+  <div class="pointer-events-none fixed top-0 right-0 z-20 w-36 sm:w-52 md:w-64 lg:w-72">
+    <svg viewBox="0 0 280 340" class="w-full h-auto drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Left Hanging: Sacred Brass Shankhu (Conch) cradling a Pink Lotus -->
+      <g class="swing-brass-left">
+        <line x1="114" y1="0" x2="114" y2="102" stroke="#B8862D" stroke-width="2.1" stroke-dasharray="4 3" />
+        <line x1="146" y1="0" x2="146" y2="102" stroke="#B8862D" stroke-width="2.1" stroke-dasharray="4 3" />
+        <!-- Ornate Brass Crest & Sacred Conch (Shankhu) -->
+        <circle cx="130" cy="106" r="24" fill="#D4AF37" stroke="#9A6B1C" stroke-width="1.8" />
+        <circle cx="130" cy="106" r="18" fill="#F6E294" stroke="#9A6B1C" stroke-width="1.2" />
+        <!-- Spiral Conch Shell Silhouette -->
+        <path
+          d="M130 91 C122 93 118 100 119 108 C120 115 126 120 130 122 C134 120 140 115 141 108 C142 100 138 93 130 91 Z"
+          fill="#C9972C"
+          stroke="#7E5410"
+          stroke-width="1.3"
+        />
+        <path d="M123 102 Q130 98 137 102 M122 108 Q130 104 138 108 M124 114 Q130 111 136 114" stroke="#FFF4C2" stroke-width="1.2" stroke-linecap="round" />
+        <!-- Pink Lotus cradled beneath Shankhu -->
+        <g class="lotus-breathe">
+          <path d="M130 124 C110 122 96 134 100 148 C112 152 124 146 130 136 Z" fill="#E07A96" stroke="#B5526E" stroke-width="1" />
+          <path d="M130 124 C150 122 164 134 160 148 C148 152 136 146 130 136 Z" fill="#E07A96" stroke="#B5526E" stroke-width="1" />
+          <path d="M130 120 C118 128 116 142 130 150 C144 142 142 128 130 120 Z" fill="#F29BB3" stroke="#C8637F" stroke-width="1" />
+        </g>
+        <!-- Dangling Brass Bell 1 -->
+        <line x1="130" y1="150" x2="130" y2="168" stroke="#B8862D" stroke-width="2" />
+        <path d="M120 182 C120 171 124 167 130 167 C136 167 140 171 140 182 L143 186 H117 L120 182 Z" fill="#D4AF37" stroke="#8F6318" stroke-width="1.4" />
+        <circle cx="130" cy="188" r="3" fill="#8F6318" />
+      </g>
+
+      <!-- Right Hanging: Brass Lotus Cradle encircled by Lush Orange Marigold Garland -->
+      <g class="swing-brass-right">
+        <line x1="210" y1="0" x2="210" y2="142" stroke="#B8862D" stroke-width="2.1" stroke-dasharray="4 3" />
+        <line x1="242" y1="0" x2="242" y2="142" stroke="#B8862D" stroke-width="2.1" stroke-dasharray="4 3" />
+        <!-- Marigold Ring Garland -->
+        <circle cx="226" cy="142" r="26" stroke="#F39C12" stroke-width="9" />
+        <circle cx="226" cy="142" r="26" stroke="#F5B041" stroke-width="5" stroke-dasharray="6 5" />
+        <!-- Inner Brass Medallion & Pink Lotus -->
+        <circle cx="226" cy="142" r="16" fill="#D4AF37" stroke="#8F6318" stroke-width="1.5" />
+        <path d="M226 131 C218 137 217 147 226 153 C235 147 234 137 226 131 Z" fill="#F29BB3" stroke="#B5526E" stroke-width="1" />
+        <!-- Dangling Brass Bell 2 -->
+        <line x1="226" y1="168" x2="226" y2="184" stroke="#B8862D" stroke-width="2" />
+        <path d="M214 200 C214 186 219 180 226 180 C233 180 238 186 238 200 L243 205 H209 L214 200 Z" fill="#D4AF37" stroke="#8F6318" stroke-width="1.6" />
+        <path d="M218 189 Q226 185 234 189" stroke="#FFF3C4" stroke-width="1.5" stroke-linecap="round" />
+        <circle cx="226" cy="208" r="3.5" fill="#8F6318" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM CORNERS: KERALA BANANA TREES (VAZHA) WITH PINK LOTUS BUDS      -->
+  <!-- ===================================================================== -->
+  <div class="pointer-events-none fixed bottom-0 left-0 z-10 w-32 sm:w-44 md:w-56 lg:w-64">
+    <svg viewBox="0 0 240 280" class="w-full h-auto breeze-banana-left" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Stalk -->
+      <path d="M52 280 C54 210 56 140 58 65" stroke="#6F9A37" stroke-width="9" stroke-linecap="round" />
+      <!-- Broad Split Banana Leaves -->
+      <path d="M56 125 C16 95 -18 105 -32 122 C-4 128 26 132 56 135 Z" fill="#5D872C" />
+      <path d="M57 92 C24 52 -6 46 -26 56 C-2 72 28 86 57 100 Z" fill="#6D9B36" />
+      <path d="M58 158 C95 125 135 128 158 144 C126 152 92 158 58 166 Z" fill="#547B26" />
+      <path d="M57 195 C98 175 142 184 166 204 C130 206 92 204 57 204 Z" fill="#638F30" />
+      <!-- Hanging Banana Bunch & Pink Banana Flower Bud (Vazhakoombu) -->
+      <path d="M58 130 Q74 145 78 172" stroke="#5A7E29" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M76 160 C66 166 64 180 70 188" stroke="#8BB843" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M79 161 C74 170 75 184 82 191" stroke="#9ECC52" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M82 160 C83 171 87 183 94 188" stroke="#7BA636" stroke-width="5.5" stroke-linecap="round" />
+      <!-- Pink/Maroon Banana Blossom Bud -->
+      <path d="M78 186 C71 196 72 212 78 220 C84 212 85 196 78 186 Z" fill="#C94B72" stroke="#8C2647" stroke-width="1.2" />
+    </svg>
+  </div>
+
+  <div class="pointer-events-none fixed bottom-0 right-0 z-10 w-32 sm:w-44 md:w-56 lg:w-64">
+    <svg viewBox="0 0 240 280" class="w-full h-auto breeze-banana-right" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Stalk -->
+      <path d="M188 280 C186 210 184 140 182 65" stroke="#6F9A37" stroke-width="9" stroke-linecap="round" />
+      <!-- Broad Split Banana Leaves -->
+      <path d="M184 125 C224 95 258 105 272 122 C244 128 214 132 184 135 Z" fill="#5D872C" />
+      <path d="M183 92 C216 52 246 46 266 56 C242 72 212 86 183 100 Z" fill="#6D9B36" />
+      <path d="M182 158 C145 125 105 128 82 144 C114 152 148 158 182 166 Z" fill="#547B26" />
+      <path d="M183 195 C142 175 98 184 74 204 C110 206 148 204 183 204 Z" fill="#638F30" />
+      <!-- Hanging Banana Bunch & Pink Banana Flower Bud -->
+      <path d="M182 130 Q166 145 162 172" stroke="#5A7E29" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M164 160 C174 166 176 180 170 188" stroke="#8BB843" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M161 161 C166 170 165 184 158 191" stroke="#9ECC52" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M158 160 C157 171 153 183 146 188" stroke="#7BA636" stroke-width="5.5" stroke-linecap="round" />
+      <!-- Pink/Maroon Banana Blossom Bud -->
+      <path d="M162 186 C169 196 168 212 162 220 C156 212 155 196 162 186 Z" fill="#C94B72" stroke="#8C2647" stroke-width="1.2" />
+    </svg>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR (COMPACT & RESPONSIVE)                             -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-parchment/85 border-b border-brass/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#hero" class="font-sacred text-sm sm:text-base tracking-widest text-maroon font-semibold truncate">
+        <span id="nav-couple-names">A &amp; LK</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.18em] text-inkMuted font-medium">
+        <a href="#families" class="hover:text-maroon transition-colors">Families</a>
+        <a href="#schedule" class="hover:text-maroon transition-colors">Muhoortham</a>
+        <a href="#venue" class="hover:text-maroon transition-colors">Temple &amp; Travel</a>
+        <a href="#gallery" class="hover:text-maroon transition-colors">Photos</a>
+        <a href="#rsvp" class="hover:text-maroon transition-colors">RSVP &amp; Wishes</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          id="music-toggle-btn"
+          type="button"
+          aria-pressed="false"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium border border-brass/50 bg-white/70 hover:bg-white text-maroon transition-all cursor-pointer"
+          title="Play or pause wedding music"
+        >
+          <span aria-hidden="true">♫</span>
+          <span id="music-toggle-label" class="hidden sm:inline">Music: Off</span>
+        </button>
+        <!-- Optional Temple Chime / Bell Toggle (Muted by default) -->
+        <button
+          id="toggle-chime-btn"
+          type="button"
+          aria-pressed="false"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium border border-brass/50 bg-white/70 hover:bg-white text-maroon transition-all cursor-pointer"
+          title="Play or mute gentle temple chime"
+        >
+          <span id="chime-icon" aria-hidden="true">&#128276;</span>
+          <span id="chime-label" class="hidden sm:inline">Chime: Off</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- (1) ANIMATED HERO / INVITATION OPENING                                -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative pt-8 pb-14 sm:pt-12 sm:pb-20 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto text-center relative z-10">
+      <!-- Sacred Invocation at Top -->
+      <p class="font-malayalam text-base sm:text-lg text-maroon font-semibold mb-1">
+        ശ്രീ ഗുരുഭ്യോ നമഃ
+      </p>
+      <p class="font-sacred text-xs sm:text-sm tracking-[0.22em] uppercase text-brass font-semibold mb-3">
+        Om Sri Gurubhyo Namah
+      </p>
+      <p id="blessing-line" class="font-display italic text-lg sm:text-xl text-maroon/90 mb-5">
+        With the blessings of the Almighty &amp; our beloved elders, we cordially invite your esteemed presence and blessings on the auspicious occasion of the wedding of
+      </p>
+
+      <!-- Couple Names -->
+      <div class="py-1">
+        <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-bold text-maroon leading-[1.05] tracking-tight">
+          <span id="groom-name">Anandhu</span>
+          <span class="block sm:inline font-sacred italic text-3xl sm:text-5xl text-brass mx-2 sm:mx-3">&amp;</span>
+          <span id="bride-name">Lakshmi </span>
+        </h1>
+      </div>
+
+      <!-- Decorative Kasavu Divider -->
+      <div class="kasavu-divider w-48 sm:w-64 mx-auto my-5 rounded-full"></div>
+
+      <!-- Wedding Date, Subha Muhoortham & Venue -->
+      <div class="space-y-1.5 mb-7">
+        <p id="wedding-date" class="font-sacred text-base sm:text-xl tracking-[0.14em] text-ink font-semibold">
+          SATURDAY, 27TH MARCH 2027 (27.03.2027)
+        </p>
+        <p id="wedding-time-place" class="text-sm sm:text-base text-maroon font-medium">
+          Subha Muhoortham: <span id="hero-muhurtham">12:02 PM – 12:25 PM</span>
+        </p>
+        <p class="text-sm sm:text-base text-inkMuted">
+          <span id="hero-venue-short">Arunodhayam Sree Narayana Gurudeva Temple, Neendoor, Kottayam</span>
+        </p>
+      </div>
+
+      <!-- Live IST Countdown Timer -->
+      <div class="max-w-md mx-auto mb-8">
+        <p class="font-sacred text-[11px] tracking-[0.22em] uppercase text-brass font-semibold mb-2.5">
+          Counting Down to Subha Muhoortham
+        </p>
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 bg-white/80 backdrop-blur-sm border border-brass/35 rounded-2xl p-3 sm:p-4 shadow-sm">
+          <div class="text-center">
+            <span id="cd-days" class="block font-display text-2xl sm:text-3xl font-bold text-maroon">000</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-inkMuted">Days</span>
+          </div>
+          <div class="text-center border-l border-brass/20">
+            <span id="cd-hours" class="block font-display text-2xl sm:text-3xl font-bold text-maroon">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-inkMuted">Hours</span>
+          </div>
+          <div class="text-center border-l border-brass/20">
+            <span id="cd-mins" class="block font-display text-2xl sm:text-3xl font-bold text-maroon">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-inkMuted">Mins</span>
+          </div>
+          <div class="text-center border-l border-brass/20">
+            <span id="cd-secs" class="block font-display text-2xl sm:text-3xl font-bold text-maroon">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-inkMuted">Secs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary CTAs & Save the Date -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-3.5 mb-8">
+        <a
+          href="#rsvp"
+          class="px-6 py-3 rounded-full bg-maroon text-parchment font-medium text-sm tracking-wide shadow-md hover:bg-maroonDeep hover:-translate-y-0.5 transition-all"
+        >
+          RSVP &amp; Leave Wishes
+        </a>
+        <button
+          id="download-ics-btn"
+          type="button"
+          class="px-5 py-3 rounded-full border border-brass bg-white/80 text-maroon font-medium text-sm tracking-wide hover:bg-white hover:-translate-y-0.5 transition-all cursor-pointer"
+        >
+          Save the Date (.ics)
+        </button>
+        <a
+          id="google-calendar-btn"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Anandhu+%26+Lakshmi+Krishna+Wedding&dates=20270327T063200Z/20270327T083000Z&details=Subha+Muhoortham%3A+12%3A02+PM+-+12%3A25+PM+IST.+Traditional+Kerala+Sadhya+follows.&location=Arunodhayam+Sree+Narayana+Gurudeva+Temple%2C+Neendoor%2C+Kottayam%2C+Kerala"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-3 rounded-full border border-brass/50 bg-parchmentDark/60 text-ink font-medium text-sm tracking-wide hover:bg-white transition-all"
+        >
+          + Google Calendar
+        </a>
+      </div>
+
+      <!-- CEREMONIAL ALTAR: ANTIQUE NILAVILAKKU PAIR, KALASAM WITH GOLDEN PEACOCK FINIAL & LOTUS -->
+      <div class="max-w-xl mx-auto pt-1">
+        <svg viewBox="0 0 600 280" class="w-full h-auto overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Warm floor & lamp glow -->
+          <ellipse cx="300" cy="256" rx="260" ry="16" fill="#B8862D" opacity="0.18" />
+          <circle cx="152" cy="96" r="48" fill="#FFD166" opacity="0.24" class="lamp-glow" />
+          <circle cx="448" cy="96" r="48" fill="#FFD166" opacity="0.24" class="lamp-glow" />
+
+          <!-- LEFT NILAVILAKKU BRASS LAMP -->
+          <g transform="translate(152, 110)">
+            <ellipse cx="0" cy="138" rx="35" ry="8.5" fill="#B8862D" stroke="#855B14" stroke-width="1.5" />
+            <path d="M-25 136 C-21 125 -10 121 0 121 C10 121 21 125 25 136 Z" fill="#D4AF37" />
+            <rect x="-4.5" y="34" width="9" height="89" rx="3" fill="#C9972C" stroke="#855B14" stroke-width="1.2" />
+            <ellipse cx="0" cy="56" rx="11.5" ry="3.5" fill="#E8C252" />
+            <ellipse cx="0" cy="84" rx="12.5" ry="3.5" fill="#E8C252" />
+            <ellipse cx="0" cy="108" rx="11.5" ry="3.5" fill="#E8C252" />
+            <!-- Oil cup -->
+            <path d="M-21 26 Q0 39 21 26 L17 21 H-17 Z" fill="#D4AF37" stroke="#855B14" stroke-width="1.3" />
+            <!-- Organic Flickering Flame -->
+            <g class="lamp-flame">
+              <path d="M0 22 C-8.5 14 -6.5 0 0 -11 C6.5 0 8.5 14 0 22 Z" fill="#FF9F1C" />
+              <path d="M0 21 C-4 15 -3 5 0 -3 C3 5 4 15 0 21 Z" fill="#FFF3B0" />
+            </g>
+          </g>
+
+          <!-- RIGHT NILAVILAKKU BRASS LAMP -->
+          <g transform="translate(448, 110)">
+            <ellipse cx="0" cy="138" rx="35" ry="8.5" fill="#B8862D" stroke="#855B14" stroke-width="1.5" />
+            <path d="M-25 136 C-21 125 -10 121 0 121 C10 121 21 125 25 136 Z" fill="#D4AF37" />
+            <rect x="-4.5" y="34" width="9" height="89" rx="3" fill="#C9972C" stroke="#855B14" stroke-width="1.2" />
+            <ellipse cx="0" cy="56" rx="11.5" ry="3.5" fill="#E8C252" />
+            <ellipse cx="0" cy="84" rx="12.5" ry="3.5" fill="#E8C252" />
+            <ellipse cx="0" cy="108" rx="11.5" ry="3.5" fill="#E8C252" />
+            <!-- Oil cup -->
+            <path d="M-21 26 Q0 39 21 26 L17 21 H-17 Z" fill="#D4AF37" stroke="#855B14" stroke-width="1.3" />
+            <!-- Organic Flickering Flame -->
+            <g class="lamp-flame">
+              <path d="M0 22 C-8.5 14 -6.5 0 0 -11 C6.5 0 8.5 14 0 22 Z" fill="#FF9F1C" />
+              <path d="M0 21 C-4 15 -3 5 0 -3 C3 5 4 15 0 21 Z" fill="#FFF3B0" />
+            </g>
+          </g>
+
+          <!-- CENTRAL ORNATE BRASS KALASAM POT WITH LOTUS & GOLDEN PEACOCK / ANNAPAKSHI FINIAL -->
+          <g transform="translate(300, 166)">
+            <ellipse cx="0" cy="86" rx="68" ry="10" fill="#855B14" opacity="0.28" />
+            <!-- Kalasam Body -->
+            <path
+              d="M-35 -12 C-68 5 -74 54 -47 80 C-26 88 26 88 47 80 C74 54 68 5 35 -12 Z"
+              fill="#D4AF37"
+              stroke="#8A5E14"
+              stroke-width="2"
+            />
+            <!-- Engraved traditional bands -->
+            <path d="M-55 24 Q0 35 55 24" stroke="#9A6B1C" stroke-width="2.2" />
+            <path d="M-53 32 Q0 43 53 32" stroke="#F6E294" stroke-width="1.5" />
+            <!-- Neck & Rim -->
+            <path d="M-27 -12 L-33 -24 H33 L27 -12 Z" fill="#C49328" stroke="#8A5E14" stroke-width="1.6" />
+
+            <!-- Blooming Pink Lotus atop Kalasam -->
+            <g transform="translate(0, -34)" class="lotus-breathe">
+              <path d="M0 8 C-25 6 -45 18 -39 32 C-23 36 -8 28 0 16 Z" fill="#E07A96" stroke="#B44D69" stroke-width="1.2" />
+              <path d="M0 8 C25 6 45 18 39 32 C23 36 8 28 0 16 Z" fill="#E07A96" stroke="#B44D69" stroke-width="1.2" />
+              <path d="M0 2 C-18 10 -24 26 0 34 C24 26 18 10 0 2 Z" fill="#F29BB3" stroke="#C55E7A" stroke-width="1.2" />
+              <path d="M0 -6 C-9 6 -9 22 0 30 C9 22 9 6 0 -6 Z" fill="#F8BDD0" />
+              <circle cx="0" cy="14" r="5" fill="#F5B041" />
+            </g>
+
+            <!-- Sacred Golden Peacock / Annapakshi Finial rising above the Lotus -->
+            <g transform="translate(0, -56)">
+              <!-- Pedestal -->
+              <rect x="-8" y="14" width="16" height="4" rx="1.5" fill="#B8862D" stroke="#7E5410" stroke-width="1" />
+              <!-- Plumed Tail Feathers -->
+              <path d="M-4 14 C-16 8 -20 -4 -12 -14 C-8 -6 -4 2 -1 12 Z" fill="#E8C252" stroke="#8A5E14" stroke-width="1.1" />
+              <path d="M-2 12 C-9 2 -9 -10 -2 -18 C2 -10 2 2 0 12 Z" fill="#D4AF37" stroke="#8A5E14" stroke-width="1.1" />
+              <!-- Peacock Body, Curved Neck, Crest & Beak -->
+              <path
+                d="M-3 14 C4 14 9 10 9 5 C9 0 5 -3 7 -9 C8 -13 12 -14 14 -12 L17 -11 L13 -9 C11 -6 12 -1 11 5 C10 11 4 14 -3 14 Z"
+                fill="#D4AF37"
+                stroke="#7E5410"
+                stroke-width="1.2"
+              />
+              <!-- Crown Crest -->
+              <path d="M8 -13 L6 -18 M10 -13 L10 -18" stroke="#8A5E14" stroke-width="1.1" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- AUSPICIOUS FRUITS -->
+          <g transform="translate(224, 224)">
+            <circle cx="0" cy="8" r="15" fill="#E65146" stroke="#A62C24" stroke-width="1.4" />
+            <path d="M0 -7 Q4 -13 9 -11" stroke="#5A7E29" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="-18" cy="14" r="11" fill="#F39C12" stroke="#B97309" stroke-width="1.2" />
+          </g>
+          <g transform="translate(378, 224)">
+            <circle cx="0" cy="8" r="15" fill="#78A83B" stroke="#4D7521" stroke-width="1.4" />
+            <path d="M0 -7 Q-4 -13 -9 -11" stroke="#4D7521" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="18" cy="14" r="11" fill="#E07A96" stroke="#B44D69" stroke-width="1.2" />
+          </g>
+
+          <!-- FOREGROUND WATER LOTUSES & SCATTERED PETALS -->
+          <g transform="translate(84, 232)" class="lotus-breathe">
+            <path d="M0 4 C-18 2 -30 12 -26 22 C-14 25 -5 18 0 10 Z" fill="#E07A96" />
+            <path d="M0 4 C18 2 30 12 26 22 C14 25 5 18 0 10 Z" fill="#E07A96" />
+            <path d="M0 0 C-12 8 -14 18 0 24 C14 18 12 8 0 0 Z" fill="#F4A8BE" />
+          </g>
+          <g transform="translate(516, 232)" class="lotus-breathe">
+            <path d="M0 4 C-18 2 -30 12 -26 22 C-14 25 -5 18 0 10 Z" fill="#E07A96" />
+            <path d="M0 4 C18 2 30 12 26 22 C14 25 5 18 0 10 Z" fill="#E07A96" />
+            <path d="M0 0 C-12 8 -14 18 0 24 C14 18 12 8 0 0 Z" fill="#F4A8BE" />
+          </g>
+          <ellipse cx="122" cy="252" rx="6" ry="3" transform="rotate(-18 122 252)" fill="#E07A96" opacity="0.85" />
+          <ellipse cx="202" cy="255" rx="5.5" ry="2.8" transform="rotate(14 202 255)" fill="#F29BB3" opacity="0.85" />
+          <ellipse cx="262" cy="257" rx="6" ry="3" transform="rotate(-8 262 257)" fill="#E07A96" opacity="0.8" />
+          <ellipse cx="342" cy="257" rx="6" ry="3" transform="rotate(12 342 257)" fill="#F29BB3" opacity="0.8" />
+          <ellipse cx="405" cy="254" rx="5.5" ry="2.8" transform="rotate(-22 405 254)" fill="#E07A96" opacity="0.85" />
+          <ellipse cx="482" cy="251" rx="6" ry="3" transform="rotate(16 482 251)" fill="#F29BB3" opacity="0.85" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- (2) THE COUPLE & FAMILY BLESSINGS (VAIKOM & NEENDOOR)                 -->
+  <!-- ===================================================================== -->
+  <section id="families" class="py-14 sm:py-20 px-4 sm:px-6 relative z-10">
+    <div class="max-w-4xl mx-auto">
+      <div class="bg-white/80 backdrop-blur-sm border border-brass/30 rounded-3xl p-7 sm:p-12 shadow-sm reveal-on-scroll">
+        <div class="text-center mb-8">
+          <span class="font-sacred text-xs tracking-[0.22em] uppercase text-brass font-semibold">
+            Two Families United in Grace
+          </span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold text-maroon mt-2">
+            The Groom &amp; The Bride
+          </h2>
+          <div class="kasavu-divider w-32 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <p id="story-narrative" class="font-display text-xl sm:text-2xl leading-relaxed text-ink text-center max-w-3xl mx-auto mb-10">
+          With joyous hearts and the blessings of our parents, elders, and well-wishers, we invite you to share in our happiness as Anandhu and Lakshmi unite in sacred matrimony at Neendoor.
+        </p>
+
+        <!-- Groom & Bride Family Details Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-brass/20">
+          <!-- Groom Card -->
+          <div class="bg-parchment/85 rounded-2xl p-6 sm:p-7 border border-brass/25 text-center flex flex-col justify-between">
+            <div>
+              <span class="inline-block font-sacred text-[11px] tracking-[0.2em] uppercase text-brass font-semibold px-3 py-1 rounded-full bg-white/80 border border-brass/20 mb-3">
+                The Groom
+              </span>
+              <h3 id="card-groom-name" class="font-display text-3xl sm:text-4xl font-bold text-maroon">
+                Anandhu
+              </h3>
+              <p class="text-xs uppercase tracking-widest text-inkMuted mt-2">Son of</p>
+              <p id="groom-parents" class="font-display text-xl sm:text-2xl font-semibold text-ink mt-0.5">
+                Sri. Chandrasekharan B &amp; Smt. Sudharma M. B.
+              </p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-brass/15">
+              <p id="groom-address" class="text-sm text-inkMuted leading-relaxed">
+                Munduthara House, N. E. Ward,<br />
+                Vaikom P.O., Kottayam – 686141
+              </p>
+            </div>
+          </div>
+
+          <!-- Bride Card -->
+          <div class="bg-parchment/85 rounded-2xl p-6 sm:p-7 border border-brass/25 text-center flex flex-col justify-between">
+            <div>
+              <span class="inline-block font-sacred text-[11px] tracking-[0.2em] uppercase text-brass font-semibold px-3 py-1 rounded-full bg-white/80 border border-brass/20 mb-3">
+                The Bride
+              </span>
+              <h3 id="card-bride-name" class="font-display text-3xl sm:text-4xl font-bold text-maroon">
+                Lakshmi
+              </h3>
+              <p class="text-xs uppercase tracking-widest text-inkMuted mt-2">Daughter of</p>
+              <p id="bride-parents" class="font-display text-xl sm:text-2xl font-semibold text-ink mt-0.5">
+                Sri. M. P. Radhakrishnan &amp; Smt. Manju Radhakrishnan
+              </p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-brass/15">
+              <p id="bride-address" class="text-sm text-inkMuted leading-relaxed">
+                Mannarakattil (H),<br />
+                Neendoor P.O., Kottayam
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- (3) WEDDING EVENTS & SCHEDULE TIMELINE                                -->
+  <!-- ===================================================================== -->
+  <section id="schedule" class="py-14 sm:py-20 px-4 sm:px-6 relative z-10">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12 reveal-on-scroll">
+        <span class="font-sacred text-xs tracking-[0.22em] uppercase text-brass font-semibold">
+          Saturday &bull; 27 March 2027
+        </span>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold text-maroon mt-2">
+          Wedding Schedule &amp; Rituals
+        </h2>
+        <p class="text-sm sm:text-base text-inkMuted mt-2 max-w-xl mx-auto">
+          Join us at Arunodhayam Sree Narayana Gurudeva Temple, Neendoor as we celebrate each sacred moment.
+        </p>
+      </div>
+
+      <div id="schedule-list" class="space-y-6">
+        <!-- Event 1: Temple Rituals & Welcome -->
+        <div class="reveal-on-scroll bg-white/80 backdrop-blur-sm border border-brass/30 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center gap-5">
+          <div class="shrink-0 w-full sm:w-40 rounded-xl bg-brass/15 border border-brass/40 text-maroon p-4 text-center">
+            <p class="font-sacred text-[11px] uppercase tracking-widest text-brass font-semibold">Morning</p>
+            <p class="font-display text-2xl font-bold mt-0.5">11:00 AM</p>
+            <p class="text-xs text-inkMuted mt-0.5">Temple Courtyard</p>
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-maroon">
+                Temple Rituals &amp; Traditional Welcome
+              </h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-medium">
+                Panchavadyam &amp; Thalappoli
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              Arrival of the groom&apos;s party and warm welcome at the temple precincts accompanied by traditional temple percussion, Nirapara, and Nilavilakku.
+            </p>
+          </div>
+        </div>
+
+        <!-- Event 2: Subha Muhoortham & Thalikettu -->
+        <div class="reveal-on-scroll bg-white/85 backdrop-blur-sm border-2 border-brass/45 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center gap-5">
+          <div class="shrink-0 w-full sm:w-40 rounded-xl bg-maroon text-parchment p-4 text-center">
+            <p class="font-sacred text-[11px] uppercase tracking-widest text-gold">Muhoortham</p>
+            <p id="muhurtham-time" class="font-display text-xl sm:text-2xl font-bold mt-0.5">12:02 – 12:25 PM</p>
+            <p class="text-xs text-parchment/85 mt-0.5">Auspicious Hour</p>
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-maroon">
+                Subha Muhoortham &amp; Thalikettu
+              </h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-lotus/20 text-maroon font-medium">
+                Sacred Union
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              The sacred tying of the Thaali and exchange of floral garlands in the divine presence of Sree Narayana Gurudeva and beloved family elders.
+            </p>
+          </div>
+        </div>
+
+        <!-- Event 3: Traditional Kerala Sadhya Feast -->
+        <div class="reveal-on-scroll bg-white/80 backdrop-blur-sm border border-brass/30 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center gap-5">
+          <div class="shrink-0 w-full sm:w-40 rounded-xl bg-maroonDeep text-parchment p-4 text-center">
+            <p class="font-sacred text-[11px] uppercase tracking-widest text-lotusSoft">Feast</p>
+            <p class="font-display text-2xl font-bold mt-0.5">12:30 PM</p>
+            <p class="text-xs text-parchment/85 mt-0.5">Onwards</p>
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-maroon">
+                Traditional Kerala Sadhya Feast
+              </h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-medium">
+                Banana Leaf Feast
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              Following the Muhoortham, please join us for a grand traditional Kerala Sadhya served on fresh green banana leaves with classic curries and Payasam.
+            </p>
+          </div>
+        </div>
+
+        <!-- Optional Evening Reception Card -->
+        <div id="optional-reception-card" class="hidden reveal-on-scroll bg-white/80 backdrop-blur-sm border border-brass/30 rounded-2xl p-6 sm:p-8 shadow-sm flex-col sm:flex-row sm:items-center gap-5">
+          <div class="shrink-0 w-full sm:w-40 rounded-xl bg-brass text-white p-4 text-center">
+            <p class="font-sacred text-[11px] uppercase tracking-widest text-parchment">Reception</p>
+            <p id="reception-time-display" class="font-display text-2xl font-bold mt-0.5">06:30 PM</p>
+            <p class="text-xs text-parchment/90 mt-0.5">Evening</p>
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-maroon">
+                Wedding Reception
+              </h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-lotus/20 text-maroon font-medium">
+                Evening Celebration
+              </span>
+            </div>
+            <p id="reception-venue-display" class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              Vaikom Auditorium, Kottayam — Evening greetings and dinner with family and friends.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- (4) VENUE, GOOGLE MAPS DIRECTIONS & FAMILY RESIDENCES                 -->
+  <!-- ===================================================================== -->
+  <section id="venue" class="py-14 sm:py-20 px-4 sm:px-6 relative z-10">
+    <div class="max-w-4xl mx-auto">
+      <div class="bg-white/80 backdrop-blur-sm border border-brass/30 rounded-3xl p-7 sm:p-12 shadow-sm reveal-on-scroll">
+        <div class="text-center mb-8">
+          <span class="font-sacred text-xs tracking-[0.22em] uppercase text-brass font-semibold">
+            Sacred Venue &amp; Residences
+          </span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold text-maroon mt-2">
+            Venue &amp; Directions
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-4">
+            <div>
+              <p class="font-sacred text-xs tracking-[0.18em] uppercase text-brass">Wedding Temple Venue</p>
+              <h3 id="venue-name" class="font-display text-2xl sm:text-3xl font-bold text-maroon mt-1">
+                Arunodhayam Sree Narayana Gurudeva Temple
+              </h3>
+              <p id="venue-address" class="text-sm sm:text-base text-inkMuted mt-1">
+                Neendoor, Kottayam, Kerala
+              </p>
+            </div>
+
+            <div class="space-y-2 text-sm text-ink bg-parchment/75 p-4 rounded-2xl border border-brass/20">
+              <p><strong class="text-maroon">Groom&apos;s Residence:</strong> Munduthara House, N. E. Ward, Vaikom P.O., Kottayam – 686141</p>
+              <p><strong class="text-maroon">Bride&apos;s Residence:</strong> Mannarakattil (H), Neendoor P.O., Kottayam</p>
+              <p id="contact-phone-row" class="hidden"><strong class="text-maroon">Family Contact:</strong> <span id="contact-phone-display"></span></p>
+            </div>
+
+            <div class="pt-1 flex flex-wrap gap-3">
+              <a
+                id="google-maps-direct-btn"
+                href="https://www.google.com/maps/search/?api=1&query=Arunodhayam+Sree+Narayana+Gurudeva+Temple+Neendoor+Kottayam"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-5 py-2.5 rounded-full bg-maroon text-parchment text-sm font-medium hover:bg-maroonDeep transition-all shadow-sm"
+              >
+                Open in Google Maps &nearr;
+              </a>
+              <button
+                id="open-map-modal-btn"
+                type="button"
+                class="px-5 py-2.5 rounded-full border border-brass bg-white text-maroon text-sm font-medium hover:bg-parchmentDark transition-all cursor-pointer"
+              >
+                Route &amp; Copy Address
+              </button>
+            </div>
+          </div>
+
+          <!-- Stylized Map Preview Card -->
+          <div class="rounded-2xl border border-brass/35 bg-parchment p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-sacred text-xs tracking-wider uppercase text-maroon font-semibold">Neendoor &bull; Kottayam</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-brass/15 text-maroon font-medium">Kerala, India</span>
+            </div>
+            <svg viewBox="0 0 360 185" class="w-full h-auto rounded-xl bg-[#EFE6D2] border border-brass/25" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Backwater & greenery contours -->
+              <path d="M0 140 Q95 112 175 145 T360 120 L360 185 L0 185 Z" fill="#C9DFDF" opacity="0.72" />
+              <!-- Routes connecting Vaikom, Ettumanoor & Neendoor -->
+              <path d="M22 42 Q125 65 215 95 T342 78" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" />
+              <path d="M115 15 L145 165" stroke="#B8862D" stroke-width="2.5" stroke-dasharray="5 4" />
+              <text x="58" y="34" fill="#685046" font-size="9.5" font-weight="600">Vaikom Route</text>
+              <text x="275" y="66" fill="#685046" font-size="9.5" font-weight="600">Ettumanoor / Kottayam</text>
+              <!-- Temple Pin -->
+              <circle cx="215" cy="95" r="15" fill="#E07A96" opacity="0.35" />
+              <circle cx="215" cy="95" r="7" fill="#6E1B24" stroke="#F6F1E6" stroke-width="2" />
+              <text x="215" y="75" text-anchor="middle" fill="#6E1B24" font-size="10.5" font-weight="700">Sree Narayana Gurudeva Temple</text>
+            </svg>
+            <p class="text-xs text-inkMuted mt-3">
+              Located in Neendoor, Kottayam — easily accessible via Ettumanoor and Vaikom roads.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- (5) WEDDING PHOTO GALLERY & MUSIC                                     -->
+  <!-- ===================================================================== -->
+  <section id="gallery" class="py-14 sm:py-20 px-4 sm:px-6 relative z-10">
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-white/80 backdrop-blur-sm border border-brass/30 rounded-3xl p-7 sm:p-10 shadow-sm reveal-on-scroll">
+        <div class="text-center mb-7">
+          <span class="font-sacred text-xs tracking-[0.22em] uppercase text-brass font-semibold">Our Moments</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold text-maroon mt-2">A Gallery of Memories</h2>
+          <p class="text-sm text-inkMuted mt-2">Add your favourite photos and choose the music for your invitation.</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-4">
+          <label for="image-file-input" class="px-5 py-2.5 rounded-full bg-maroon text-parchment text-sm font-medium cursor-pointer hover:bg-maroonDeep transition-colors">
+            Add Photos
+          </label>
+          <label for="music-file-input" class="px-5 py-2.5 rounded-full border border-brass bg-white text-maroon text-sm font-medium cursor-pointer hover:bg-parchmentDark transition-colors">
+            Choose Wedding Music
+          </label>
+          <input id="image-file-input" class="visually-hidden-input" type="file" accept="image/*" multiple />
+          <input id="music-file-input" class="visually-hidden-input" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" />
+        </div>
+        <p id="media-status" class="min-h-5 text-center text-xs text-inkMuted mb-1" aria-live="polite">
+          Photos and music are saved only in this browser on this device.
+        </p>
+        <p class="text-center text-[11px] text-inkMuted mb-5">To share them with guests, add the final media files to the hosted project.</p>
+
+        <div id="photo-empty-state" class="rounded-2xl border border-dashed border-brass/40 bg-parchment/55 px-5 py-10 text-center">
+          <span class="font-display text-4xl text-lotus" aria-hidden="true">❀</span>
+          <p class="font-display text-2xl font-semibold text-maroon mt-2">Your memories belong here</p>
+          <p class="text-sm text-inkMuted mt-1">Select one or more photos to add them to the gallery.</p>
+        </div>
+        <div id="photo-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="photo-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 p-4" role="dialog" aria-modal="true" aria-label="Wedding photo preview">
+    <button
+      id="close-photo-lightbox"
+      type="button"
+      aria-label="Close photo preview"
+      class="absolute top-5 right-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/40 text-3xl leading-none text-white hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white"
+    >
+      &times;
+    </button>
+    <figure class="m-0 flex max-h-full max-w-full flex-col items-center gap-3">
+      <img id="photo-lightbox-image" class="rounded-xl object-contain shadow-2xl" alt="" />
+      <figcaption id="photo-lightbox-caption" class="max-w-[90vw] truncate text-sm text-white/90"></figcaption>
+    </figure>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- (6) INTERACTIVE RSVP & LIVE BLESSINGS WALL                            -->
+  <!-- ===================================================================== -->
+  <section id="rsvp" class="py-14 sm:py-20 px-4 sm:px-6 relative z-10">
+    <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- RSVP Form Column -->
+      <div class="lg:col-span-7 bg-white/85 backdrop-blur-sm border border-brass/35 rounded-3xl p-7 sm:p-9 shadow-sm reveal-on-scroll">
+        <div class="mb-6">
+          <span class="font-sacred text-xs tracking-[0.22em] uppercase text-brass font-semibold">
+            Confirm Presence
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-maroon mt-1">
+            RSVP &amp; Send Blessings
+          </h2>
+          <p class="text-sm text-inkMuted mt-1">
+            Kindly confirm your attendance and leave a heartfelt wish for Anandhu &amp; Lakshmi.
+          </p>
+        </div>
+
+        <form id="rsvp-form" class="space-y-4">
+          <div>
+            <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-maroon mb-1.5">
+              Your Name(s) *
+            </label>
+            <input
+              id="guest-name"
+              type="text"
+              required
+              placeholder="e.g., Arjun &amp; Meera Nair"
+              class="w-full px-4 py-3 rounded-xl bg-parchment/70 border border-brass/35 focus:outline-none focus:border-maroon text-sm text-ink"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="guest-count" class="block text-xs font-semibold uppercase tracking-wider text-maroon mb-1.5">
+                Number of Guests
+              </label>
+              <select
+                id="guest-count"
+                class="w-full px-4 py-3 rounded-xl bg-parchment/70 border border-brass/35 focus:outline-none focus:border-maroon text-sm text-ink"
+              >
+                <option value="1 Guest">1 Guest</option>
+                <option value="2 Guests" selected>2 Guests</option>
+                <option value="3 Guests">3 Guests</option>
+                <option value="4 Guests">4 Guests</option>
+                <option value="5+ Family">5+ Family</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="guest-events" class="block text-xs font-semibold uppercase tracking-wider text-maroon mb-1.5">
+                Attendance
+              </label>
+              <select
+                id="guest-events"
+                class="w-full px-4 py-3 rounded-xl bg-parchment/70 border border-brass/35 focus:outline-none focus:border-maroon text-sm text-ink"
+              >
+                <option value="Joyfully Attending Muhoortham &amp; Sadhya">Joyfully Attending Muhoortham &amp; Sadhya</option>
+                <option value="Attending Muhoortham Ceremony">Attending Muhoortham Ceremony</option>
+                <option value="Sending Warm Blessings from Afar">Sending Warm Blessings from Afar</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="guest-blessing" class="block text-xs font-semibold uppercase tracking-wider text-maroon mb-1.5">
+              Blessing Message for the Couple
+            </label>
+            <textarea
+              id="guest-blessing"
+              rows="3"
+              placeholder="Write your blessings for Anandhu &amp; Lakshmi..."
+              class="w-full px-4 py-3 rounded-xl bg-parchment/70 border border-brass/35 focus:outline-none focus:border-maroon text-sm text-ink"
+            ></textarea>
+          </div>
+
+          <p id="rsvp-error" class="text-xs text-red-700 font-medium hidden"></p>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-full bg-maroon text-parchment font-medium text-sm tracking-wide hover:bg-maroonDeep transition-all cursor-pointer shadow-md"
+          >
+            Confirm RSVP &amp; Post Blessing
+          </button>
+        </form>
+
+        <!-- Confirmation State Card -->
+        <div id="rsvp-confirmation" class="hidden text-center py-6 space-y-4">
+          <div class="w-12 h-12 rounded-full bg-lotus/25 text-maroon mx-auto flex items-center justify-center text-xl font-bold">
+            &#10003;
+          </div>
+          <h3 class="font-display text-3xl font-bold text-maroon">Thank You for Your Blessings!</h3>
+          <p id="rsvp-summary-text" class="text-sm sm:text-base text-inkMuted max-w-md mx-auto"></p>
+          <button
+            id="rsvp-edit-btn"
+            type="button"
+            class="px-5 py-2 rounded-full border border-brass text-xs font-semibold uppercase tracking-wider text-maroon hover:bg-parchment transition-colors cursor-pointer"
+          >
+            Send Another Response
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Blessings Wall Column -->
+      <div class="lg:col-span-5 bg-white/80 backdrop-blur-sm border border-brass/30 rounded-3xl p-6 sm:p-8 shadow-sm reveal-on-scroll">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <span class="font-sacred text-[11px] tracking-[0.2em] uppercase text-brass font-semibold">
+              Wishes &amp; Prayers
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-maroon">
+              Blessings Wall
+            </h3>
+          </div>
+          <span id="wishes-count-badge" class="text-xs px-2.5 py-1 rounded-full bg-lotus/20 text-maroon font-semibold">
+            3 Wishes
+          </span>
+        </div>
+
+        <div id="blessings-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+          <!-- Populated dynamically with initial family wishes + guest submissions -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Spacer so fixed bottom banana plants never hide text -->
+  <footer class="pt-4 pb-28 text-center px-4 relative z-10">
+    <p class="font-display italic text-lg text-maroon/85">
+      With warm regards from the Munduthara &amp; Mannarakattil Families
+    </p>
+    <p class="text-xs text-inkMuted mt-1">
+      <span id="footer-couple">Anandhu &amp; Lakshmi</span> &bull; 27 March 2027 &bull; Neendoor, Kottayam
+    </p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE DIRECTIONS & ROUTE MODAL                                  -->
+  <!-- ===================================================================== -->
+  <div id="map-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-parchment border border-brass/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-xl relative">
+      <button
+        id="close-map-modal-btn"
+        type="button"
+        aria-label="Close directions modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/80 hover:bg-white text-maroon font-bold flex items-center justify-center cursor-pointer"
+      >
+        &times;
+      </button>
+      <p class="font-sacred text-xs tracking-[0.2em] uppercase text-brass font-semibold">Directions &amp; Transit</p>
+      <h3 id="modal-venue-title" class="font-display text-2xl sm:text-3xl font-bold text-maroon mt-1">
+        Arunodhayam Sree Narayana Gurudeva Temple
+      </h3>
+      <p id="modal-venue-address" class="text-sm text-inkMuted mt-1 mb-5">
+        Neendoor, Kottayam, Kerala
+      </p>
+
+      <div class="space-y-3 text-sm text-ink bg-white/75 rounded-2xl p-4 border border-brass/25 mb-6">
+        <p><strong>From Vaikom:</strong> Travel southeast via Vaikom–Ettumanoor Road toward Neendoor (~35 mins).</p>
+        <p><strong>From Kottayam / Ettumanoor:</strong> Head toward Neendoor junction (~15 mins from Ettumanoor town).</p>
+        <p><strong>Muhoortham Note:</strong> Subha Muhoortham is between 12:02 PM and 12:25 PM, followed immediately by the traditional Kerala Sadhya.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <a
+          id="google-maps-external-link"
+          href="https://www.google.com/maps/search/?api=1&query=Arunodhayam+Sree+Narayana+Gurudeva+Temple+Neendoor+Kottayam"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-2.5 rounded-full bg-maroon text-parchment text-xs sm:text-sm font-medium hover:bg-maroonDeep transition-colors"
+        >
+          Open Google Maps &nearr;
+        </a>
+        <button
+          id="copy-venue-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-full border border-brass bg-white text-maroon text-xs sm:text-sm font-medium hover:bg-parchmentDark transition-colors cursor-pointer"
+        >
+          Copy Venue Address
+        </button>
+      </div>
+      <p id="copy-feedback" class="text-xs text-emerald-800 font-medium mt-2 hidden"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: COUNTDOWN, CHIME AUDIO, ICS EXPORT, BLESSINGS & MODALS    -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Pre-populated invitation configuration for Anandhu & Lakshmi
+      const DEFAULT_CONFIG = {
+        groomName: 'Anandhu',
+        brideName: 'Lakshmi',
+        weddingDate: 'SATURDAY, 27TH MARCH 2027 (27.03.2027)',
+        muhurthamTime: '12:02 PM – 12:25 PM',
+        venueName: 'Arunodhayam Sree Narayana Gurudeva Temple',
+        venueAddress: 'Neendoor, Kottayam, Kerala',
+        groomParents: 'Sri. Chandrasekharan B & Smt. Sudharma M. B.',
+        groomAddress: 'Munduthara House, N. E. Ward, Vaikom P.O., Kottayam – 686141',
+        brideParents: 'Sri. M. P. Radhakrishnan & Smt. Manju Radhakrishnan',
+        brideAddress: 'Mannarakattil (H), Neendoor P.O., Kottayam',
+        contactPhone: '',
+        enableReception: false,
+        receptionTime: '06:30 PM',
+        receptionVenue: 'Vaikom Auditorium, Kottayam — Evening greetings and dinner with family and friends.',
+      };
+
+      let currentConfig = { ...DEFAULT_CONFIG };
+
+      // Initial blessings on the Blessings Wall
+      const INITIAL_WISHES = [
+        {
+          name: 'Munduthara & Mannarakattil Elders',
+          status: 'Blessing the Couple',
+          message: 'May Sree Narayana Gurudeva bless Anandhu and Lakshmi with lifelong harmony, health, and prosperity.',
+        },
+        {
+          name: 'Vaikom Friends & Cousins',
+          status: 'Joyfully Attending',
+          message: 'Counting down the days to celebrate with you both in Neendoor! Wishing you endless happiness together.',
+        },
+        {
+          name: 'Neendoor Well-Wishers',
+          status: 'Joyfully Attending',
+          message: 'Heartiest congratulations to both families on this auspicious union.',
+        },
+      ];
+
+      let wishesList = [...INITIAL_WISHES];
+      let mediaDatabasePromise = null;
+      let weddingAudio = null;
+      let musicObjectUrl = '';
+      let weddingPhotos = [];
+      let photoLightboxTrigger = null;
+      const photoObjectUrls = new Map();
+
+      function setText(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      function openMediaDatabase() {
+        if (mediaDatabasePromise) return mediaDatabasePromise;
+
+        mediaDatabasePromise = new Promise(function (resolve, reject) {
+          if (!('indexedDB' in window)) {
+            reject(new Error('This browser does not support local media storage.'));
+            return;
+          }
+
+          const request = window.indexedDB.open('kerala-wedding-invitation', 1);
+          request.onupgradeneeded = function () {
+            const database = request.result;
+            if (!database.objectStoreNames.contains('media')) {
+              database.createObjectStore('media', { keyPath: 'id' });
+            }
+          };
+          request.onsuccess = function () {
+            resolve(request.result);
+          };
+          request.onerror = function () {
+            reject(request.error || new Error('Could not open local media storage.'));
+          };
+          request.onblocked = function () {
+            reject(new Error('Local media storage is blocked by another open invitation tab.'));
+          };
+        }).catch(function (error) {
+          mediaDatabasePromise = null;
+          throw error;
+        });
+
+        return mediaDatabasePromise;
+      }
+
+      function runMediaTransaction(mode, requestOperation) {
+        return openMediaDatabase().then(function (database) {
+          return new Promise(function (resolve, reject) {
+            let result;
+            let request;
+            let transaction;
+
+            try {
+              transaction = database.transaction('media', mode);
+              request = requestOperation(transaction.objectStore('media'));
+            } catch (error) {
+              reject(error);
+              return;
+            }
+
+            request.onsuccess = function () {
+              result = request.result;
+            };
+            request.onerror = function () {
+              reject(request.error || new Error('The local media request failed.'));
+            };
+            transaction.oncomplete = function () {
+              resolve(result);
+            };
+            transaction.onerror = function () {
+              reject(transaction.error || new Error('The local media transaction failed.'));
+            };
+            transaction.onabort = function () {
+              reject(transaction.error || new Error('The local media transaction was aborted.'));
+            };
+          });
+        });
+      }
+
+      function updateMediaStatus(message, isError) {
+        ['media-status', 'opening-media-status'].forEach(function (id) {
+          const status = document.getElementById(id);
+          if (!status) return;
+          status.textContent = message;
+          status.classList.toggle('text-red-700', Boolean(isError));
+          status.classList.toggle('text-inkMuted', !isError);
+        });
+      }
+
+      function updateMusicButton() {
+        const button = document.getElementById('music-toggle-btn');
+        const label = document.getElementById('music-toggle-label');
+        if (!button || !weddingAudio) return;
+        const isPlaying = !weddingAudio.paused;
+        button.setAttribute('aria-pressed', String(isPlaying));
+        if (label) label.textContent = isPlaying ? 'Music: On' : 'Music: Off';
+      }
+
+      function playWeddingMusic() {
+        if (!weddingAudio || !weddingAudio.src) return;
+
+        const playRequest = weddingAudio.play();
+        if (playRequest && typeof playRequest.catch === 'function') {
+          playRequest.catch(function (error) {
+            updateMusicButton();
+            updateMediaStatus(`Music could not play: ${error.message || 'try again using the Music button.'}`, true);
+          });
+        }
+      }
+
+      function setWeddingAudio(file, shouldSave) {
+        if (!file) return;
+        const looksLikeAudio = file.type.indexOf('audio/') === 0 || /\.(mp3|m4a|wav|ogg|aac|flac|webm)$/i.test(file.name);
+        if (!looksLikeAudio) {
+          updateMediaStatus('Choose an audio file such as MP3, M4A, WAV, or OGG.', true);
+          return;
+        }
+
+        if (musicObjectUrl) URL.revokeObjectURL(musicObjectUrl);
+        musicObjectUrl = URL.createObjectURL(file);
+        weddingAudio.src = musicObjectUrl;
+        weddingAudio.load();
+        updateMusicButton();
+        updateMediaStatus(`“${file.name}” is ready. Open the invitation or tap Music to play it.`);
+
+        if (shouldSave) {
+          runMediaTransaction('readwrite', function (store) {
+            return store.put({ id: 'wedding-audio', kind: 'audio', name: file.name, blob: file });
+          }).then(function () {
+            updateMediaStatus(`“${file.name}” is ready and saved in this browser.`);
+          }).catch(function (error) {
+            updateMediaStatus(`Music is ready for this visit, but could not be saved: ${error.message}`, true);
+          });
+        }
+      }
+
+      function renderWeddingPhotos() {
+        const grid = document.getElementById('photo-grid');
+        const emptyState = document.getElementById('photo-empty-state');
+        if (!grid || !emptyState) return;
+
+        grid.replaceChildren();
+        emptyState.classList.toggle('hidden', weddingPhotos.length > 0);
+
+        weddingPhotos.forEach(function (photo) {
+          let imageUrl = photoObjectUrls.get(photo.id);
+          if (!imageUrl) {
+            imageUrl = URL.createObjectURL(photo.blob);
+            photoObjectUrls.set(photo.id, imageUrl);
+          }
+
+          const card = document.createElement('article');
+          card.className = 'overflow-hidden rounded-2xl border border-brass/30 bg-parchment/70 shadow-sm';
+
+          const image = document.createElement('img');
+          image.className = 'wedding-photo w-full bg-parchmentDark';
+          image.src = imageUrl;
+          image.alt = photo.name ? `Wedding memory: ${photo.name}` : 'Wedding memory';
+          image.loading = 'lazy';
+
+          const previewButton = document.createElement('button');
+          previewButton.type = 'button';
+          previewButton.className = 'photo-preview-button block w-full overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-maroon';
+          previewButton.setAttribute('aria-label', `View ${photo.name || 'wedding photo'}`);
+          previewButton.addEventListener('click', function () {
+            openWeddingPhoto(photo, previewButton);
+          });
+          previewButton.appendChild(image);
+
+          const footer = document.createElement('div');
+          footer.className = 'flex items-center justify-between gap-2 p-3';
+          const caption = document.createElement('p');
+          caption.className = 'truncate text-xs text-inkMuted';
+          caption.textContent = photo.name || 'Wedding memory';
+
+          const removeButton = document.createElement('button');
+          removeButton.type = 'button';
+          removeButton.className = 'shrink-0 rounded-full px-3 py-1 text-xs text-maroon hover:bg-white';
+          removeButton.textContent = 'Remove';
+          removeButton.setAttribute('aria-label', `Remove ${photo.name || 'wedding photo'}`);
+          removeButton.addEventListener('click', function () {
+            removeWeddingPhoto(photo.id);
+          });
+
+          footer.append(caption, removeButton);
+          card.append(previewButton, footer);
+          grid.appendChild(card);
+        });
+      }
+
+      function openWeddingPhoto(photo, trigger) {
+        const lightbox = document.getElementById('photo-lightbox');
+        const image = document.getElementById('photo-lightbox-image');
+        const caption = document.getElementById('photo-lightbox-caption');
+        const closeButton = document.getElementById('close-photo-lightbox');
+        const imageUrl = photoObjectUrls.get(photo.id);
+        if (!lightbox || !image || !caption || !imageUrl) return;
+
+        photoLightboxTrigger = trigger;
+        image.src = imageUrl;
+        image.alt = photo.name ? `Wedding memory: ${photo.name}` : 'Wedding memory';
+        caption.textContent = photo.name || 'Wedding memory';
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        if (closeButton) closeButton.focus();
+      }
+
+      function closeWeddingPhoto() {
+        const lightbox = document.getElementById('photo-lightbox');
+        const image = document.getElementById('photo-lightbox-image');
+        if (!lightbox || lightbox.classList.contains('hidden')) return;
+
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        if (image) image.removeAttribute('src');
+        document.body.style.overflow = '';
+        if (photoLightboxTrigger && photoLightboxTrigger.isConnected) {
+          photoLightboxTrigger.focus();
+        }
+        photoLightboxTrigger = null;
+      }
+
+      function setupWeddingPhotoLightbox() {
+        const lightbox = document.getElementById('photo-lightbox');
+        const closeButton = document.getElementById('close-photo-lightbox');
+        if (!lightbox || !closeButton) return;
+
+        closeButton.addEventListener('click', closeWeddingPhoto);
+        lightbox.addEventListener('click', function (event) {
+          if (event.target === lightbox) closeWeddingPhoto();
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') closeWeddingPhoto();
+        });
+      }
+
+      function removeWeddingPhoto(photoId) {
+        runMediaTransaction('readwrite', function (store) {
+          return store.delete(photoId);
+        }).then(function () {
+          const imageUrl = photoObjectUrls.get(photoId);
+          if (imageUrl) URL.revokeObjectURL(imageUrl);
+          photoObjectUrls.delete(photoId);
+          weddingPhotos = weddingPhotos.filter(function (photo) {
+            return photo.id !== photoId;
+          });
+          renderWeddingPhotos();
+          updateMediaStatus('Photo removed from this browser.');
+        }).catch(function (error) {
+          updateMediaStatus(`Could not remove this photo: ${error.message}`, true);
+        });
+      }
+
+      function setupWeddingMedia() {
+        const audioInput = document.getElementById('music-file-input');
+        const imageInput = document.getElementById('image-file-input');
+        const musicButton = document.getElementById('music-toggle-btn');
+        weddingAudio = new Audio();
+        weddingAudio.loop = true;
+        weddingAudio.preload = 'metadata';
+        weddingAudio.addEventListener('play', updateMusicButton);
+        weddingAudio.addEventListener('pause', updateMusicButton);
+        weddingAudio.addEventListener('ended', updateMusicButton);
+
+        if (audioInput) {
+          audioInput.addEventListener('change', function () {
+            const file = audioInput.files && audioInput.files[0];
+            setWeddingAudio(file, true);
+            audioInput.value = '';
+          });
+        }
+
+        if (musicButton) {
+          musicButton.addEventListener('click', function () {
+            if (!weddingAudio.src) {
+              if (audioInput) audioInput.click();
+              return;
+            }
+            if (weddingAudio.paused) {
+              playWeddingMusic();
+            } else {
+              weddingAudio.pause();
+            }
+          });
+        }
+
+        if (imageInput) {
+          imageInput.addEventListener('change', function () {
+            const files = Array.from(imageInput.files || []);
+            const imageFiles = files.filter(function (file) {
+              return file.type.indexOf('image/') === 0;
+            });
+            if (imageFiles.length !== files.length) {
+              updateMediaStatus('Only image files can be added to the photo gallery.', true);
+            }
+
+            imageFiles.forEach(function (file, index) {
+              const photo = {
+                id: `photo-${Date.now()}-${index}-${Math.random().toString(36).slice(2)}`,
+                kind: 'photo',
+                name: file.name,
+                blob: file,
+                createdAt: Date.now() + index,
+              };
+              weddingPhotos.push(photo);
+              runMediaTransaction('readwrite', function (store) {
+                return store.put(photo);
+              }).catch(function (error) {
+                updateMediaStatus(`Photo is shown for this visit, but could not be saved: ${error.message}`, true);
+              });
+            });
+
+            renderWeddingPhotos();
+            if (imageFiles.length && imageFiles.length === files.length) {
+              updateMediaStatus(`${imageFiles.length} photo${imageFiles.length === 1 ? '' : 's'} added to your gallery.`);
+            }
+            imageInput.value = '';
+          });
+        }
+
+        runMediaTransaction('readonly', function (store) {
+          return store.getAll();
+        }).then(function (records) {
+          records.forEach(function (record) {
+            if (record.kind === 'audio') {
+              setWeddingAudio(record.blob, false);
+            } else if (record.kind === 'photo') {
+              weddingPhotos.push(record);
+            }
+          });
+          weddingPhotos.sort(function (a, b) {
+            return a.createdAt - b.createdAt;
+          });
+          renderWeddingPhotos();
+          if (records.length) {
+            updateMediaStatus('Your saved music and photos are ready in this browser.');
+          }
+        }).catch(function (error) {
+          updateMediaStatus(`Browser storage is unavailable; selected music and photos will last only until this page is closed. ${error.message}`, true);
+        });
+      }
+
+      function setupWeddingOpening() {
+        const overlay = document.getElementById('wedding-opening');
+        const card = document.getElementById('opening-card');
+        const openButton = document.getElementById('open-invitation-btn');
+        if (!overlay || !card || !openButton) return;
+
+        document.body.style.overflow = 'hidden';
+        openButton.addEventListener('click', function () {
+          openButton.disabled = true;
+          card.classList.add('is-opening');
+          playWeddingMusic();
+
+          const openDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1150;
+          window.setTimeout(function () {
+            overlay.classList.add('is-dismissed');
+            window.setTimeout(function () {
+              overlay.classList.add('hidden');
+              document.body.style.overflow = '';
+              document.getElementById('hero').scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+              });
+            }, 700);
+          }, openDelay);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Apply configuration across DOM elements
+      function applyConfig(cfg) {
+        try {
+          setText('groom-name', cfg.groomName);
+          setText('bride-name', cfg.brideName);
+          setText('card-groom-name', cfg.groomName);
+          setText('card-bride-name', cfg.brideName);
+          setText('wedding-date', cfg.weddingDate);
+          setText('hero-muhurtham', cfg.muhurthamTime);
+          setText('muhurtham-time', cfg.muhurthamTime);
+          setText('hero-venue-short', `${cfg.venueName}, ${cfg.venueAddress}`);
+          setText('venue-name', cfg.venueName);
+          setText('venue-address', cfg.venueAddress);
+          setText('modal-venue-title', cfg.venueName);
+          setText('modal-venue-address', cfg.venueAddress);
+          setText('groom-parents', cfg.groomParents);
+          setText('bride-parents', cfg.brideParents);
+
+          const gInitial = (cfg.groomName.trim()[0] || 'A').toUpperCase();
+          const bInitials = cfg.brideName
+            .trim()
+            .split(/\s+/)
+            .map((w) => w[0])
+            .join('')
+            .toUpperCase() || 'LK';
+          setText('nav-couple-names', `${gInitial} & ${bInitials}`);
+          setText('footer-couple', `${cfg.groomName} & ${cfg.brideName}`);
+
+          // Optional Contact Phone
+          const phoneRow = document.getElementById('contact-phone-row');
+          const phoneDisp = document.getElementById('contact-phone-display');
+          if (phoneRow && phoneDisp) {
+            if (cfg.contactPhone && cfg.contactPhone.trim()) {
+              phoneDisp.textContent = cfg.contactPhone.trim();
+              phoneRow.classList.remove('hidden');
+            } else {
+              phoneRow.classList.add('hidden');
+            }
+          }
+
+          // Optional Reception Card
+          const recCard = document.getElementById('optional-reception-card');
+          if (recCard) {
+            if (cfg.enableReception) {
+              setText('reception-time-display', cfg.receptionTime || '06:30 PM');
+              setText('reception-venue-display', cfg.receptionVenue || 'Evening Reception & Dinner');
+              recCard.classList.remove('hidden');
+              recCard.classList.add('flex');
+            } else {
+              recCard.classList.add('hidden');
+              recCard.classList.remove('flex');
+            }
+          }
+
+          // Google Maps links
+          const q = encodeURIComponent(`${cfg.venueName} ${cfg.venueAddress}`);
+          const mapUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
+          const directMapBtn = document.getElementById('google-maps-direct-btn');
+          const modalMapBtn = document.getElementById('google-maps-external-link');
+          if (directMapBtn) directMapBtn.href = mapUrl;
+          if (modalMapBtn) modalMapBtn.href = mapUrl;
+
+          document.title = `${cfg.groomName} & ${cfg.brideName} — Wedding Invitation | 27 March 2027`;
+        } catch (err) {
+          console.error('Error applying invitation config:', err);
+        }
+      }
+
+      // Live Countdown Timer to March 27, 2027, 12:02 PM IST (+05:30)
+      function startCountdown() {
+        const targetTimestamp = new Date('2027-03-27T12:02:00+05:30').getTime();
+
+        function updateTimer() {
+          const now = Date.now();
+          const diff = Math.max(0, targetTimestamp - now);
+
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const mins = Math.floor((diff / (1000 * 60)) % 60);
+          const secs = Math.floor((diff / 1000) % 60);
+
+          setText('cd-days', String(days).padStart(3, '0'));
+          setText('cd-hours', String(hours).padStart(2, '0'));
+          setText('cd-mins', String(mins).padStart(2, '0'));
+          setText('cd-secs', String(secs).padStart(2, '0'));
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+      }
+
+      // Downloadable .ics Calendar Event for March 27, 2027 (12:02 PM – 2:00 PM IST)
+      function setupIcsDownload() {
+        const btn = document.getElementById('download-ics-btn');
+        if (!btn) return;
+
+        btn.addEventListener('click', function () {
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Kerala Wedding Invitation//Anandhu & Lakshmi//EN',
+            'BEGIN:VEVENT',
+            'UID:anandhu-lakshmi-20270327@weddinginvite',
+            'DTSTAMP:20261208T080000Z',
+            'DTSTART:20270327T063200Z',
+            'DTEND:20270327T083000Z',
+            `SUMMARY:${currentConfig.groomName} & ${currentConfig.brideName} — Wedding`,
+            `DESCRIPTION:Subha Muhoortham: ${currentConfig.muhurthamTime} IST. Traditional Kerala Sadhya follows.`,
+            `LOCATION:${currentConfig.venueName}, ${currentConfig.venueAddress}`,
+            'END:VEVENT',
+            'END:VCALENDAR',
+          ].join('\r\n');
+
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'Anandhu-LakshmiKrishna-Wedding.ics';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      // Gentle Web Audio API Temple Bell Chime (Muted by default)
+      function setupTempleChime() {
+        const btn = document.getElementById('toggle-chime-btn');
+        const label = document.getElementById('chime-label');
+        if (!btn || !label) return;
+
+        let audioCtx = null;
+        let chimeInterval = null;
+        let isChimeOn = false;
+
+        function ringSacredBell() {
+          try {
+            if (!audioCtx) {
+              const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+              if (!AudioContextClass) return;
+              audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+              audioCtx.resume();
+            }
+
+            const now = audioCtx.currentTime;
+            // Warm bronze bell harmonic partials (Sa - Pa - upper Sa)
+            const partials = [
+              { freq: 528, gain: 0.045, decay: 3.4 },
+              { freq: 792, gain: 0.025, decay: 2.6 },
+              { freq: 1056, gain: 0.018, decay: 2.1 },
+            ];
+
+            partials.forEach((p) => {
+              const osc = audioCtx.createOscillator();
+              const gainNode = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(p.freq, now);
+
+              gainNode.gain.setValueAtTime(0.0001, now);
+              gainNode.gain.exponentialRampToValueAtTime(p.gain, now + 0.03);
+              gainNode.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+
+              osc.connect(gainNode);
+              gainNode.connect(audioCtx.destination);
+              osc.start(now);
+              osc.stop(now + p.decay + 0.05);
+            });
+          } catch (e) {
+            console.warn('Web Audio chime unavailable:', e);
+          }
+        }
+
+        btn.addEventListener('click', function () {
+          isChimeOn = !isChimeOn;
+          btn.setAttribute('aria-pressed', String(isChimeOn));
+          label.textContent = isChimeOn ? 'Chime: On' : 'Chime: Off';
+          btn.classList.toggle('bg-amber-50', isChimeOn);
+
+          if (isChimeOn) {
+            ringSacredBell();
+            chimeInterval = setInterval(ringSacredBell, 9000);
+          } else if (chimeInterval) {
+            clearInterval(chimeInterval);
+            chimeInterval = null;
+          }
+        });
+      }
+
+      // Render Blessings Wall
+      function renderBlessings() {
+        const container = document.getElementById('blessings-list');
+        const badge = document.getElementById('wishes-count-badge');
+        if (!container) return;
+
+        if (badge) {
+          badge.textContent = `${wishesList.length} ${wishesList.length === 1 ? 'Wish' : 'Wishes'}`;
+        }
+
+        container.innerHTML = wishesList
+          .map(
+            (w) => `
+            <div class="p-4 rounded-2xl bg-parchment/80 border border-brass/20">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <p class="font-display text-lg font-bold text-maroon leading-tight">${escapeHtml(w.name)}</p>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/80 text-inkMuted border border-brass/20 shrink-0">
+                  ${escapeHtml(w.status)}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-ink leading-relaxed">“${escapeHtml(w.message)}”</p>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Generate gently drifting rose and lotus petals
+      function createDriftingPetals() {
+        const layer = document.getElementById('petal-layer');
+        if (!layer) return;
+
+        const petalColors = ['#E07A96', '#F29BB3', '#F8BDD0', '#D96585'];
+        const count = window.innerWidth < 640 ? 12 : 20;
+
+        for (let i = 0; i < count; i++) {
+          const petal = document.createElement('div');
+          petal.className = 'falling-petal';
+
+          const leftPct = Math.random() * 100;
+          const duration = 9 + Math.random() * 9;
+          const delay = -(Math.random() * 14);
+          const driftX = (Math.random() * 80 - 40).toFixed(1) + 'px';
+          const color = petalColors[i % petalColors.length];
+          const width = 10 + Math.random() * 8;
+          const height = width * 0.65;
+
+          petal.style.left = `${leftPct}%`;
+          petal.style.width = `${width}px`;
+          petal.style.height = `${height}px`;
+          petal.style.backgroundColor = color;
+          petal.style.borderRadius = '80% 15% 80% 15%';
+          petal.style.setProperty('--drift-x', driftX);
+          petal.style.animationDuration = `${duration}s`;
+          petal.style.animationDelay = `${delay}s`;
+
+          layer.appendChild(petal);
+        }
+      }
+
+      // Scroll-triggered reveals
+      function setupScrollReveals() {
+        const items = document.querySelectorAll('.reveal-on-scroll');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        items.forEach((el) => observer.observe(el));
+      }
+
+      // Interactive RSVP & Blessings Wall form handling
+      function setupRsvpForm() {
+        const form = document.getElementById('rsvp-form');
+        const confirmation = document.getElementById('rsvp-confirmation');
+        const summaryText = document.getElementById('rsvp-summary-text');
+        const editBtn = document.getElementById('rsvp-edit-btn');
+        const errorEl = document.getElementById('rsvp-error');
+
+        if (!form || !confirmation || !summaryText || !editBtn || !errorEl) return;
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameInput = document.getElementById('guest-name');
+          const countInput = document.getElementById('guest-count');
+          const eventsInput = document.getElementById('guest-events');
+          const blessingInput = document.getElementById('guest-blessing');
+
+          const name = nameInput ? nameInput.value.trim() : '';
+          if (!name) {
+            errorEl.textContent = 'Please enter your name so we can note your response.';
+            errorEl.classList.remove('hidden');
+            return;
+          }
+
+          errorEl.classList.add('hidden');
+          const count = countInput ? countInput.value : '2 Guests';
+          const status = eventsInput ? eventsInput.value : 'Joyfully Attending Muhoortham & Sadhya';
+          const blessing = blessingInput ? blessingInput.value.trim() : '';
+
+          // Add to live Blessings Wall
+          wishesList.unshift({
+            name,
+            status: `${count}`,
+            message:
+              blessing ||
+              `Wishing ${currentConfig.groomName} & ${currentConfig.brideName} a lifetime of love, joy, and togetherness!`,
+          });
+          renderBlessings();
+
+          summaryText.textContent = `We have recorded your RSVP for ${name} (${count}) — ${status}.`;
+
+          form.classList.add('hidden');
+          confirmation.classList.remove('hidden');
+        });
+
+        editBtn.addEventListener('click', function () {
+          confirmation.classList.add('hidden');
+          form.classList.remove('hidden');
+          form.reset();
+        });
+      }
+
+      // Venue & Directions modal controls
+      function setupMapModal() {
+        const openBtn = document.getElementById('open-map-modal-btn');
+        const closeBtn = document.getElementById('close-map-modal-btn');
+        const modal = document.getElementById('map-modal');
+        const copyBtn = document.getElementById('copy-venue-btn');
+        const copyFeedback = document.getElementById('copy-feedback');
+
+        if (!openBtn || !closeBtn || !modal) return;
+
+        function openModal() {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          if (copyFeedback) copyFeedback.classList.add('hidden');
+        }
+
+        function closeModal() {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+
+        openBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+
+        if (copyBtn && copyFeedback) {
+          copyBtn.addEventListener('click', function () {
+            const textToCopy = `${currentConfig.venueName}, ${currentConfig.venueAddress}`;
+            try {
+              const tempInput = document.createElement('textarea');
+              tempInput.value = textToCopy;
+              document.body.appendChild(tempInput);
+              tempInput.select();
+              document.execCommand('copy');
+              document.body.removeChild(tempInput);
+              copyFeedback.textContent = 'Temple address copied to clipboard.';
+              copyFeedback.classList.remove('hidden');
+            } catch (err) {
+              copyFeedback.textContent = textToCopy;
+              copyFeedback.classList.remove('hidden');
+            }
+          });
+        }
+      }
+
+      // Initialize everything once DOM is ready
+      document.addEventListener('DOMContentLoaded', function () {
+        applyConfig(currentConfig);
+        renderBlessings();
+        setupWeddingMedia();
+        setupWeddingOpening();
+        startCountdown();
+        setupIcsDownload();
+        setupTempleChime();
+        createDriftingPetals();
+        setupScrollReveals();
+        setupRsvpForm();
+        setupMapModal();
+        setupWeddingPhotoLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
