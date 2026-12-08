@@ -503,11 +503,7 @@ document.addEventListener('DOMContentLoaded', function () {
             Anandhu <span class="font-sacred text-brass">&amp;</span><br />Lakshmi 
           </h1>
           <p class="font-sacred text-xs tracking-[0.18em] text-ink mt-4">27 March 2027 · Neendoor</p>
-          <label for="music-file-input" class="inline-flex items-center gap-2 mt-7 px-4 py-2 rounded-full border border-brass/50 bg-white/75 text-maroon text-xs font-medium cursor-pointer hover:bg-white">
-            <span aria-hidden="true">♫</span> Add your wedding song
-          </label>
-          <p id="opening-media-status" class="min-h-5 text-[11px] text-inkMuted mt-2" aria-live="polite">Music is optional. Choose a song, then open your invitation.</p>
-          <button id="open-invitation-btn" type="button" class="block mx-auto mt-5 px-7 py-3 rounded-full bg-maroon text-parchment text-sm font-medium tracking-wide shadow-md hover:bg-maroonDeep transition-colors">
+          <button id="open-invitation-btn" type="button" class="block mx-auto mt-7 px-7 py-3 rounded-full bg-maroon text-parchment text-sm font-medium tracking-wide shadow-md hover:bg-maroonDeep transition-colors">
             Open Invitation
           </button>
         </div>
@@ -1202,28 +1198,17 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="text-center mb-7">
           <span class="font-sacred text-xs tracking-[0.22em] uppercase text-brass font-semibold">Our Moments</span>
           <h2 class="font-display text-4xl sm:text-5xl font-bold text-maroon mt-2">A Gallery of Memories</h2>
-          <p class="text-sm text-inkMuted mt-2">Add your favourite photos and choose the music for your invitation.</p>
+          <p class="text-sm text-inkMuted mt-2">A few favourite moments from our journey together.</p>
         </div>
 
-        <div class="flex flex-wrap justify-center gap-3 mb-4">
-          <label for="image-file-input" class="px-5 py-2.5 rounded-full bg-maroon text-parchment text-sm font-medium cursor-pointer hover:bg-maroonDeep transition-colors">
-            Add Photos
-          </label>
-          <label for="music-file-input" class="px-5 py-2.5 rounded-full border border-brass bg-white text-maroon text-sm font-medium cursor-pointer hover:bg-parchmentDark transition-colors">
-            Choose Wedding Music
-          </label>
-          <input id="image-file-input" class="visually-hidden-input" type="file" accept="image/*" multiple />
-          <input id="music-file-input" class="visually-hidden-input" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" />
-        </div>
-        <p id="media-status" class="min-h-5 text-center text-xs text-inkMuted mb-1" aria-live="polite">
-          Photos and music are saved only in this browser on this device.
+        <p class="text-center text-xs text-inkMuted mb-6">
+          Photos are shown from the <code class="font-semibold text-maroon">gallery</code> folder and music plays from the <code class="font-semibold text-maroon">music</code> folder.
         </p>
-        <p class="text-center text-[11px] text-inkMuted mb-5">To share them with guests, add the final media files to the hosted project.</p>
 
         <div id="photo-empty-state" class="rounded-2xl border border-dashed border-brass/40 bg-parchment/55 px-5 py-10 text-center">
           <span class="font-display text-4xl text-lotus" aria-hidden="true">❀</span>
           <p class="font-display text-2xl font-semibold text-maroon mt-2">Your memories belong here</p>
-          <p class="text-sm text-inkMuted mt-1">Select one or more photos to add them to the gallery.</p>
+          <p class="text-sm text-inkMuted mt-1">Photos will appear here once they are added to the gallery folder.</p>
         </div>
         <div id="photo-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5" aria-live="polite"></div>
       </div>
@@ -1478,93 +1463,20 @@ document.addEventListener('DOMContentLoaded', function () {
       ];
 
       let wishesList = [...INITIAL_WISHES];
-      let mediaDatabasePromise = null;
       let weddingAudio = null;
-      let musicObjectUrl = '';
       let weddingPhotos = [];
       let photoLightboxTrigger = null;
-      const photoObjectUrls = new Map();
+
+      const GALLERY_DIR = 'gallery';
+      const MUSIC_DIR = 'music';
+      const GITHUB_REPO = 'reluctant-king/adhikuttan';
+      const GITHUB_BRANCH = 'main';
+      const IMAGE_EXTENSIONS = /\.(jpe?g|png|webp|gif|avif|bmp)$/i;
+      const AUDIO_EXTENSIONS = /\.(mp3|m4a|wav|ogg|aac|flac|webm)$/i;
 
       function setText(id, value) {
         const el = document.getElementById(id);
         if (el) el.textContent = value;
-      }
-
-      function openMediaDatabase() {
-        if (mediaDatabasePromise) return mediaDatabasePromise;
-
-        mediaDatabasePromise = new Promise(function (resolve, reject) {
-          if (!('indexedDB' in window)) {
-            reject(new Error('This browser does not support local media storage.'));
-            return;
-          }
-
-          const request = window.indexedDB.open('kerala-wedding-invitation', 1);
-          request.onupgradeneeded = function () {
-            const database = request.result;
-            if (!database.objectStoreNames.contains('media')) {
-              database.createObjectStore('media', { keyPath: 'id' });
-            }
-          };
-          request.onsuccess = function () {
-            resolve(request.result);
-          };
-          request.onerror = function () {
-            reject(request.error || new Error('Could not open local media storage.'));
-          };
-          request.onblocked = function () {
-            reject(new Error('Local media storage is blocked by another open invitation tab.'));
-          };
-        }).catch(function (error) {
-          mediaDatabasePromise = null;
-          throw error;
-        });
-
-        return mediaDatabasePromise;
-      }
-
-      function runMediaTransaction(mode, requestOperation) {
-        return openMediaDatabase().then(function (database) {
-          return new Promise(function (resolve, reject) {
-            let result;
-            let request;
-            let transaction;
-
-            try {
-              transaction = database.transaction('media', mode);
-              request = requestOperation(transaction.objectStore('media'));
-            } catch (error) {
-              reject(error);
-              return;
-            }
-
-            request.onsuccess = function () {
-              result = request.result;
-            };
-            request.onerror = function () {
-              reject(request.error || new Error('The local media request failed.'));
-            };
-            transaction.oncomplete = function () {
-              resolve(result);
-            };
-            transaction.onerror = function () {
-              reject(transaction.error || new Error('The local media transaction failed.'));
-            };
-            transaction.onabort = function () {
-              reject(transaction.error || new Error('The local media transaction was aborted.'));
-            };
-          });
-        });
-      }
-
-      function updateMediaStatus(message, isError) {
-        ['media-status', 'opening-media-status'].forEach(function (id) {
-          const status = document.getElementById(id);
-          if (!status) return;
-          status.textContent = message;
-          status.classList.toggle('text-red-700', Boolean(isError));
-          status.classList.toggle('text-inkMuted', !isError);
-        });
       }
 
       function updateMusicButton() {
@@ -1581,37 +1493,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const playRequest = weddingAudio.play();
         if (playRequest && typeof playRequest.catch === 'function') {
-          playRequest.catch(function (error) {
+          playRequest.catch(function () {
             updateMusicButton();
-            updateMediaStatus(`Music could not play: ${error.message || 'try again using the Music button.'}`, true);
           });
         }
       }
 
-      function setWeddingAudio(file, shouldSave) {
-        if (!file) return;
-        const looksLikeAudio = file.type.indexOf('audio/') === 0 || /\.(mp3|m4a|wav|ogg|aac|flac|webm)$/i.test(file.name);
-        if (!looksLikeAudio) {
-          updateMediaStatus('Choose an audio file such as MP3, M4A, WAV, or OGG.', true);
-          return;
-        }
-
-        if (musicObjectUrl) URL.revokeObjectURL(musicObjectUrl);
-        musicObjectUrl = URL.createObjectURL(file);
-        weddingAudio.src = musicObjectUrl;
+      function setWeddingAudioUrl(url) {
+        if (!url || !weddingAudio) return;
+        weddingAudio.src = url;
         weddingAudio.load();
         updateMusicButton();
-        updateMediaStatus(`“${file.name}” is ready. Open the invitation or tap Music to play it.`);
-
-        if (shouldSave) {
-          runMediaTransaction('readwrite', function (store) {
-            return store.put({ id: 'wedding-audio', kind: 'audio', name: file.name, blob: file });
-          }).then(function () {
-            updateMediaStatus(`“${file.name}” is ready and saved in this browser.`);
-          }).catch(function (error) {
-            updateMediaStatus(`Music is ready for this visit, but could not be saved: ${error.message}`, true);
-          });
-        }
       }
 
       function renderWeddingPhotos() {
@@ -1623,18 +1515,12 @@ document.addEventListener('DOMContentLoaded', function () {
         emptyState.classList.toggle('hidden', weddingPhotos.length > 0);
 
         weddingPhotos.forEach(function (photo) {
-          let imageUrl = photoObjectUrls.get(photo.id);
-          if (!imageUrl) {
-            imageUrl = URL.createObjectURL(photo.blob);
-            photoObjectUrls.set(photo.id, imageUrl);
-          }
-
           const card = document.createElement('article');
           card.className = 'overflow-hidden rounded-2xl border border-brass/30 bg-parchment/70 shadow-sm';
 
           const image = document.createElement('img');
-          image.className = 'wedding-photo w-full bg-parchmentDark';
-          image.src = imageUrl;
+          image.className = 'wedding-photo w-full aspect-[4/3] object-cover bg-parchmentDark';
+          image.src = photo.src;
           image.alt = photo.name ? `Wedding memory: ${photo.name}` : 'Wedding memory';
           image.loading = 'lazy';
 
@@ -1648,21 +1534,12 @@ document.addEventListener('DOMContentLoaded', function () {
           previewButton.appendChild(image);
 
           const footer = document.createElement('div');
-          footer.className = 'flex items-center justify-between gap-2 p-3';
+          footer.className = 'p-3';
           const caption = document.createElement('p');
           caption.className = 'truncate text-xs text-inkMuted';
           caption.textContent = photo.name || 'Wedding memory';
 
-          const removeButton = document.createElement('button');
-          removeButton.type = 'button';
-          removeButton.className = 'shrink-0 rounded-full px-3 py-1 text-xs text-maroon hover:bg-white';
-          removeButton.textContent = 'Remove';
-          removeButton.setAttribute('aria-label', `Remove ${photo.name || 'wedding photo'}`);
-          removeButton.addEventListener('click', function () {
-            removeWeddingPhoto(photo.id);
-          });
-
-          footer.append(caption, removeButton);
+          footer.append(caption);
           card.append(previewButton, footer);
           grid.appendChild(card);
         });
@@ -1673,11 +1550,10 @@ document.addEventListener('DOMContentLoaded', function () {
         const image = document.getElementById('photo-lightbox-image');
         const caption = document.getElementById('photo-lightbox-caption');
         const closeButton = document.getElementById('close-photo-lightbox');
-        const imageUrl = photoObjectUrls.get(photo.id);
-        if (!lightbox || !image || !caption || !imageUrl) return;
+        if (!lightbox || !image || !caption || !photo || !photo.src) return;
 
         photoLightboxTrigger = trigger;
-        image.src = imageUrl;
+        image.src = photo.src;
         image.alt = photo.name ? `Wedding memory: ${photo.name}` : 'Wedding memory';
         caption.textContent = photo.name || 'Wedding memory';
         lightbox.classList.remove('hidden');
@@ -1715,26 +1591,55 @@ document.addEventListener('DOMContentLoaded', function () {
         });
       }
 
-      function removeWeddingPhoto(photoId) {
-        runMediaTransaction('readwrite', function (store) {
-          return store.delete(photoId);
-        }).then(function () {
-          const imageUrl = photoObjectUrls.get(photoId);
-          if (imageUrl) URL.revokeObjectURL(imageUrl);
-          photoObjectUrls.delete(photoId);
-          weddingPhotos = weddingPhotos.filter(function (photo) {
-            return photo.id !== photoId;
+      function prettyMediaName(fileName) {
+        return fileName
+          .replace(/\.[^.]+$/, '')
+          .replace(/[-_]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function listRepoFolder(folder) {
+        const apiUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${folder}?ref=${GITHUB_BRANCH}`;
+        return fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
+          .then(function (response) {
+            if (!response.ok) throw new Error('GitHub API returned ' + response.status);
+            return response.json();
+          })
+          .then(function (items) {
+            if (!Array.isArray(items)) return [];
+            return items
+              .filter(function (item) { return item.type === 'file'; })
+              .map(function (item) { return item.name; });
           });
+      }
+
+      function loadGalleryFromFolder() {
+        listRepoFolder(GALLERY_DIR).then(function (names) {
+          weddingPhotos = names
+            .filter(function (name) { return IMAGE_EXTENSIONS.test(name); })
+            .sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); })
+            .map(function (name) {
+              return { name: prettyMediaName(name), src: GALLERY_DIR + '/' + encodeURIComponent(name) };
+            });
           renderWeddingPhotos();
-          updateMediaStatus('Photo removed from this browser.');
-        }).catch(function (error) {
-          updateMediaStatus(`Could not remove this photo: ${error.message}`, true);
+        }).catch(function () {
+          renderWeddingPhotos();
         });
       }
 
+      function loadMusicFromFolder() {
+        listRepoFolder(MUSIC_DIR).then(function (names) {
+          const tracks = names
+            .filter(function (name) { return AUDIO_EXTENSIONS.test(name); })
+            .sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
+          if (tracks.length) {
+            setWeddingAudioUrl(MUSIC_DIR + '/' + encodeURIComponent(tracks[0]));
+          }
+        }).catch(function () {});
+      }
+
       function setupWeddingMedia() {
-        const audioInput = document.getElementById('music-file-input');
-        const imageInput = document.getElementById('image-file-input');
         const musicButton = document.getElementById('music-toggle-btn');
         weddingAudio = new Audio();
         weddingAudio.loop = true;
@@ -1743,20 +1648,9 @@ document.addEventListener('DOMContentLoaded', function () {
         weddingAudio.addEventListener('pause', updateMusicButton);
         weddingAudio.addEventListener('ended', updateMusicButton);
 
-        if (audioInput) {
-          audioInput.addEventListener('change', function () {
-            const file = audioInput.files && audioInput.files[0];
-            setWeddingAudio(file, true);
-            audioInput.value = '';
-          });
-        }
-
         if (musicButton) {
           musicButton.addEventListener('click', function () {
-            if (!weddingAudio.src) {
-              if (audioInput) audioInput.click();
-              return;
-            }
+            if (!weddingAudio.src) return;
             if (weddingAudio.paused) {
               playWeddingMusic();
             } else {
@@ -1765,60 +1659,8 @@ document.addEventListener('DOMContentLoaded', function () {
           });
         }
 
-        if (imageInput) {
-          imageInput.addEventListener('change', function () {
-            const files = Array.from(imageInput.files || []);
-            const imageFiles = files.filter(function (file) {
-              return file.type.indexOf('image/') === 0;
-            });
-            if (imageFiles.length !== files.length) {
-              updateMediaStatus('Only image files can be added to the photo gallery.', true);
-            }
-
-            imageFiles.forEach(function (file, index) {
-              const photo = {
-                id: `photo-${Date.now()}-${index}-${Math.random().toString(36).slice(2)}`,
-                kind: 'photo',
-                name: file.name,
-                blob: file,
-                createdAt: Date.now() + index,
-              };
-              weddingPhotos.push(photo);
-              runMediaTransaction('readwrite', function (store) {
-                return store.put(photo);
-              }).catch(function (error) {
-                updateMediaStatus(`Photo is shown for this visit, but could not be saved: ${error.message}`, true);
-              });
-            });
-
-            renderWeddingPhotos();
-            if (imageFiles.length && imageFiles.length === files.length) {
-              updateMediaStatus(`${imageFiles.length} photo${imageFiles.length === 1 ? '' : 's'} added to your gallery.`);
-            }
-            imageInput.value = '';
-          });
-        }
-
-        runMediaTransaction('readonly', function (store) {
-          return store.getAll();
-        }).then(function (records) {
-          records.forEach(function (record) {
-            if (record.kind === 'audio') {
-              setWeddingAudio(record.blob, false);
-            } else if (record.kind === 'photo') {
-              weddingPhotos.push(record);
-            }
-          });
-          weddingPhotos.sort(function (a, b) {
-            return a.createdAt - b.createdAt;
-          });
-          renderWeddingPhotos();
-          if (records.length) {
-            updateMediaStatus('Your saved music and photos are ready in this browser.');
-          }
-        }).catch(function (error) {
-          updateMediaStatus(`Browser storage is unavailable; selected music and photos will last only until this page is closed. ${error.message}`, true);
-        });
+        loadGalleryFromFolder();
+        loadMusicFromFolder();
       }
 
       function setupWeddingOpening() {

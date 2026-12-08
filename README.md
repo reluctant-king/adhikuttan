@@ -13,11 +13,14 @@ Wedding invitation card for **Anandhu &amp; Lakshmi** — 27 March 2027, Neendoo
 
 ## Adding media
 
-- Put photos (`.jpg`, `.png`, `.webp`) in `gallery/`.
-- Put audio (`.mp3`, `.m4a`, `.wav`, `.ogg`) in `music/`.
+No upload buttons on the site — just drop files into the folders and push:
+
+- Put photos (`.jpg`, `.png`, `.webp`) in `gallery/`. They appear in the gallery automatically.
+- Put audio (`.mp3`, `.m4a`, `.wav`, `.ogg`) in `music/`. The first track becomes the background music.
 - Other static files go in `assets/`.
 
-See the `README.md` inside each folder for details.
+The page reads the folder contents from the GitHub repo, so keep the repo public
+and the default branch named `main`.
 
 ## Run locally
 
