@@ -332,6 +332,22 @@ document.addEventListener('DOMContentLoaded', function () {
       animation: lotusBreathe 4.5s ease-in-out infinite;
     }
 
+    /* Gentler ornament motion on small screens so corners stay out of the way */
+    @media (max-width: 640px) {
+      .sway-mango,
+      .swing-brass-left,
+      .swing-brass-right,
+      .breeze-banana-left,
+      .breeze-banana-right {
+        animation-duration: 10s;
+        opacity: 0.6;
+      }
+
+      .lotus-breathe {
+        animation-duration: 6.5s;
+      }
+    }
+
     /* Scroll reveal states */
     .reveal-on-scroll {
       opacity: 0;
@@ -538,7 +554,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <!-- ===================================================================== -->
   <!-- TOP CORNERS: SWAYING MANGO LEAVES & MARIGOLD (TOP-LEFT) & SHANKHU/LOTUS -->
   <!-- ===================================================================== -->
-  <div class="pointer-events-none fixed top-0 left-0 z-20 w-36 sm:w-52 md:w-64 lg:w-72">
+  <div class="pointer-events-none fixed top-0 left-0 z-0 sm:z-20 w-24 sm:w-52 md:w-64 lg:w-72">
     <svg viewBox="0 0 280 340" class="w-full h-auto sway-mango drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Top branch & lush glossy green mango leaves (Maavila) -->
       <path d="M-10 12 Q75 18 155 6" stroke="#4F6D2C" stroke-width="5" stroke-linecap="round" />
@@ -590,7 +606,7 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 
   <!-- Top-Right Ornate Antique Brass Shankhu (Conch) & Marigold-Cradled Lotus Hangings -->
-  <div class="pointer-events-none fixed top-0 right-0 z-20 w-36 sm:w-52 md:w-64 lg:w-72">
+  <div class="pointer-events-none fixed top-0 right-0 z-0 sm:z-20 w-24 sm:w-52 md:w-64 lg:w-72">
     <svg viewBox="0 0 280 340" class="w-full h-auto drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Left Hanging: Sacred Brass Shankhu (Conch) cradling a Pink Lotus -->
       <g class="swing-brass-left">
@@ -641,7 +657,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <!-- ===================================================================== -->
   <!-- BOTTOM CORNERS: KERALA BANANA TREES (VAZHA) WITH PINK LOTUS BUDS      -->
   <!-- ===================================================================== -->
-  <div class="pointer-events-none fixed bottom-0 left-0 z-10 w-32 sm:w-44 md:w-56 lg:w-64">
+  <div class="pointer-events-none fixed bottom-0 left-0 z-0 sm:z-10 w-20 sm:w-44 md:w-56 lg:w-64">
     <svg viewBox="0 0 240 280" class="w-full h-auto breeze-banana-left" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Stalk -->
       <path d="M52 280 C54 210 56 140 58 65" stroke="#6F9A37" stroke-width="9" stroke-linecap="round" />
@@ -660,7 +676,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </svg>
   </div>
 
-  <div class="pointer-events-none fixed bottom-0 right-0 z-10 w-32 sm:w-44 md:w-56 lg:w-64">
+  <div class="pointer-events-none fixed bottom-0 right-0 z-0 sm:z-10 w-20 sm:w-44 md:w-56 lg:w-64">
     <svg viewBox="0 0 240 280" class="w-full h-auto breeze-banana-right" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Stalk -->
       <path d="M188 280 C186 210 184 140 182 65" stroke="#6F9A37" stroke-width="9" stroke-linecap="round" />
@@ -1150,7 +1166,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="pt-1 flex flex-wrap gap-3">
               <a
                 id="google-maps-direct-btn"
-                href="https://www.google.com/maps/search/?api=1&query=Arunodhayam+Sree+Narayana+Gurudeva+Temple+Neendoor+Kottayam"
+                href="https://maps.app.goo.gl/ztAWuefDLH4iykmh6"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="px-5 py-2.5 rounded-full bg-maroon text-parchment text-sm font-medium hover:bg-maroonDeep transition-all shadow-sm"
@@ -1173,19 +1189,14 @@ document.addEventListener('DOMContentLoaded', function () {
               <span class="font-sacred text-xs tracking-wider uppercase text-maroon font-semibold">Neendoor &bull; Kottayam</span>
               <span class="text-xs px-2.5 py-0.5 rounded-full bg-brass/15 text-maroon font-medium">Kerala, India</span>
             </div>
-            <svg viewBox="0 0 360 185" class="w-full h-auto rounded-xl bg-[#EFE6D2] border border-brass/25" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Backwater & greenery contours -->
-              <path d="M0 140 Q95 112 175 145 T360 120 L360 185 L0 185 Z" fill="#C9DFDF" opacity="0.72" />
-              <!-- Routes connecting Vaikom, Ettumanoor & Neendoor -->
-              <path d="M22 42 Q125 65 215 95 T342 78" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" />
-              <path d="M115 15 L145 165" stroke="#B8862D" stroke-width="2.5" stroke-dasharray="5 4" />
-              <text x="58" y="34" fill="#685046" font-size="9.5" font-weight="600">Vaikom Route</text>
-              <text x="275" y="66" fill="#685046" font-size="9.5" font-weight="600">Ettumanoor / Kottayam</text>
-              <!-- Temple Pin -->
-              <circle cx="215" cy="95" r="15" fill="#E07A96" opacity="0.35" />
-              <circle cx="215" cy="95" r="7" fill="#6E1B24" stroke="#F6F1E6" stroke-width="2" />
-              <text x="215" y="75" text-anchor="middle" fill="#6E1B24" font-size="10.5" font-weight="700">Sree Narayana Gurudeva Temple</text>
-            </svg>
+            <iframe
+              title="Map to Sree Narayana Gurudeva Temple, Neendoor"
+              src="https://www.google.com/maps?q=9.6796059,76.5090503&z=16&hl=en&output=embed"
+              class="w-full h-56 sm:h-64 rounded-xl border border-brass/25"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
             <p class="text-xs text-inkMuted mt-3">
               Located in Neendoor, Kottayam — easily accessible via Ettumanoor and Vaikom roads.
             </p>
@@ -1207,14 +1218,10 @@ document.addEventListener('DOMContentLoaded', function () {
           <p class="text-sm text-inkMuted mt-2">A few favourite moments from our journey together.</p>
         </div>
 
-        <p class="text-center text-xs text-inkMuted mb-6">
-          Photos are shown from the <code class="font-semibold text-maroon">gallery</code> folder and music plays from the <code class="font-semibold text-maroon">music</code> folder.
-        </p>
-
         <div id="photo-empty-state" class="rounded-2xl border border-dashed border-brass/40 bg-parchment/55 px-5 py-10 text-center">
           <span class="font-display text-4xl text-lotus" aria-hidden="true">❀</span>
           <p class="font-display text-2xl font-semibold text-maroon mt-2">Your memories belong here</p>
-          <p class="text-sm text-inkMuted mt-1">Photos will appear here once they are added to the gallery folder.</p>
+          <p class="text-sm text-inkMuted mt-1">Our favourite moments will appear here.</p>
         </div>
         <div id="photo-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5" aria-live="polite"></div>
       </div>
@@ -1403,7 +1410,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="flex flex-wrap items-center justify-between gap-3">
         <a
           id="google-maps-external-link"
-          href="https://www.google.com/maps/search/?api=1&query=Arunodhayam+Sree+Narayana+Gurudeva+Temple+Neendoor+Kottayam"
+          href="https://maps.app.goo.gl/ztAWuefDLH4iykmh6"
           target="_blank"
           rel="noopener noreferrer"
           class="px-5 py-2.5 rounded-full bg-maroon text-parchment text-xs sm:text-sm font-medium hover:bg-maroonDeep transition-colors"
@@ -1437,6 +1444,7 @@ document.addEventListener('DOMContentLoaded', function () {
         muhurthamTime: '12:02 PM – 12:25 PM',
         venueName: 'Arunodhayam Sree Narayana Gurudeva Temple',
         venueAddress: 'Neendoor, Kottayam, Kerala',
+        mapUrl: 'https://maps.app.goo.gl/ztAWuefDLH4iykmh6',
         groomParents: 'Sri. Chandrasekharan B & Smt. Sudharma M. B.',
         groomAddress: 'Munduthara House, N. E. Ward, Vaikom P.O., Kottayam – 686141',
         brideParents: 'Sri. M. P. Radhakrishnan & Smt. Manju Radhakrishnan',
@@ -1764,7 +1772,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
           // Google Maps links
           const q = encodeURIComponent(`${cfg.venueName} ${cfg.venueAddress}`);
-          const mapUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
+          const mapUrl = cfg.mapUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
           const directMapBtn = document.getElementById('google-maps-direct-btn');
           const modalMapBtn = document.getElementById('google-maps-external-link');
           if (directMapBtn) directMapBtn.href = mapUrl;
@@ -1931,7 +1939,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!layer) return;
 
         const petalColors = ['#E07A96', '#F29BB3', '#F8BDD0', '#D96585'];
-        const count = window.innerWidth < 640 ? 12 : 20;
+        const count = window.innerWidth < 640 ? 8 : 20;
 
         for (let i = 0; i < count; i++) {
           const petal = document.createElement('div');
