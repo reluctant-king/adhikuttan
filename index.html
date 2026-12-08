@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anandhu &amp; Lakshmi  — Wedding Invitation | 27 March 2027</title>
+  <meta name="description" content="Anandhu &amp; Lakshmi are getting married on 27 March 2027 at Neendoor, Kottayam. Join us in celebrating." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Anandhu &amp; Lakshmi — Wedding Invitation" />
+  <meta property="og:description" content="27 March 2027 · Neendoor, Kottayam" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/reluctant-king/adhikuttan/main/gallery/01.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1519,7 +1525,7 @@ document.addEventListener('DOMContentLoaded', function () {
           card.className = 'overflow-hidden rounded-2xl border border-brass/30 bg-parchment/70 shadow-sm';
 
           const image = document.createElement('img');
-          image.className = 'wedding-photo w-full aspect-[4/3] object-cover bg-parchmentDark';
+          image.className = 'wedding-photo w-full aspect-[3/4] object-cover bg-parchmentDark';
           image.src = photo.src;
           image.alt = photo.name ? `Wedding memory: ${photo.name}` : 'Wedding memory';
           image.loading = 'lazy';
@@ -1533,14 +1539,18 @@ document.addEventListener('DOMContentLoaded', function () {
           });
           previewButton.appendChild(image);
 
-          const footer = document.createElement('div');
-          footer.className = 'p-3';
-          const caption = document.createElement('p');
-          caption.className = 'truncate text-xs text-inkMuted';
-          caption.textContent = photo.name || 'Wedding memory';
+          card.append(previewButton);
 
-          footer.append(caption);
-          card.append(previewButton, footer);
+          if (photo.name) {
+            const footer = document.createElement('div');
+            footer.className = 'p-3';
+            const caption = document.createElement('p');
+            caption.className = 'truncate text-xs text-inkMuted';
+            caption.textContent = photo.name;
+            footer.append(caption);
+            card.append(footer);
+          }
+
           grid.appendChild(card);
         });
       }
@@ -1555,7 +1565,7 @@ document.addEventListener('DOMContentLoaded', function () {
         photoLightboxTrigger = trigger;
         image.src = photo.src;
         image.alt = photo.name ? `Wedding memory: ${photo.name}` : 'Wedding memory';
-        caption.textContent = photo.name || 'Wedding memory';
+        caption.textContent = photo.name || 'Anandhu & Lakshmi';
         lightbox.classList.remove('hidden');
         lightbox.classList.add('flex');
         document.body.style.overflow = 'hidden';
@@ -1620,7 +1630,8 @@ document.addEventListener('DOMContentLoaded', function () {
             .filter(function (name) { return IMAGE_EXTENSIONS.test(name); })
             .sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); })
             .map(function (name) {
-              return { name: prettyMediaName(name), src: GALLERY_DIR + '/' + encodeURIComponent(name) };
+              const label = prettyMediaName(name);
+              return { name: /^\d+$/.test(label) ? '' : label, src: GALLERY_DIR + '/' + encodeURIComponent(name) };
             });
           renderWeddingPhotos();
         }).catch(function () {
