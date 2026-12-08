@@ -497,6 +497,57 @@ document.addEventListener('DOMContentLoaded', function () {
       max-width: min(92vw, 1100px);
     }
 
+    /* Stacked photo gallery viewer */
+    .photo-stack {
+      position: relative;
+      width: min(100%, 340px);
+      aspect-ratio: 3 / 4;
+      margin: 0 auto;
+      touch-action: pan-y;
+    }
+
+    .photo-stack .stack-card {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 10px;
+      border-radius: 20px;
+      border: 2px solid rgba(184, 134, 45, 0.55);
+      background: #fffdf7;
+      box-shadow: 0 16px 34px rgba(44, 24, 20, 0.22);
+      overflow: hidden;
+      transform-origin: center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+      will-change: transform, opacity;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .photo-stack .stack-card::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(184, 134, 45, 0.32);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .photo-stack .stack-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 11px;
+      background: #ECE3D0;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo-stack .stack-card {
+        transition-duration: 0.01ms;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .opening-cover,
       .wedding-opening {
@@ -518,6 +569,7 @@ document.addEventListener('DOMContentLoaded', function () {
       </div>
       <div class="opening-cover">
         <div class="opening-cover-content">
+          <img src="gallery/Divine%20Smile%20Ganeshaa.png" alt="Divine Smile Ganesha" class="mx-auto mb-3 h-20 w-auto sm:h-24 drop-shadow" />
           <p class="font-malayalam text-lg text-maroon font-semibold">ശ്രീ ഗുരുഭ്യോ നമഃ</p>
           <p class="font-sacred text-[11px] tracking-[0.2em] uppercase text-brass mt-2">Together with their families</p>
           <div class="kasavu-divider w-28 mx-auto my-5 rounded-full"></div>
@@ -723,6 +775,23 @@ document.addEventListener('DOMContentLoaded', function () {
           <span aria-hidden="true">♫</span>
           <span id="music-toggle-label" class="hidden sm:inline">Music: Off</span>
         </button>
+        <label
+          for="music-volume"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium border border-brass/50 bg-white/70 text-maroon"
+          title="Adjust music volume"
+        >
+          <span id="music-volume-icon" aria-hidden="true">&#128266;</span>
+          <input
+            id="music-volume"
+            type="range"
+            min="0"
+            max="100"
+            step="5"
+            value="70"
+            aria-label="Background music volume"
+            class="w-12 sm:w-20 h-1.5 cursor-pointer accent-maroon"
+          />
+        </label>
         <!-- Optional Temple Chime / Bell Toggle (Muted by default) -->
         <button
           id="toggle-chime-btn"
@@ -745,6 +814,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <section id="hero" class="relative pt-8 pb-14 sm:pt-12 sm:pb-20 px-4 sm:px-6">
     <div class="max-w-3xl mx-auto text-center relative z-10">
       <!-- Sacred Invocation at Top -->
+      <img src="gallery/Divine%20Smile%20Ganeshaa.png" alt="Divine Smile Ganesha" class="mx-auto mb-4 h-20 w-auto sm:h-24 drop-shadow" />
       <p class="font-malayalam text-base sm:text-lg text-maroon font-semibold mb-1">
         ശ്രീ ഗുരുഭ്യോ നമഃ
       </p>
@@ -1223,7 +1293,35 @@ document.addEventListener('DOMContentLoaded', function () {
           <p class="font-display text-2xl font-semibold text-maroon mt-2">Your memories belong here</p>
           <p class="text-sm text-inkMuted mt-1">Our favourite moments will appear here.</p>
         </div>
-        <div id="photo-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5" aria-live="polite"></div>
+        <div id="photo-grid" class="hidden" aria-live="polite">
+          <div
+            id="photo-stack"
+            class="photo-stack"
+            role="button"
+            tabindex="0"
+            aria-label="Wedding photo gallery. Tap, swipe, or use the arrow keys to view the next memory."
+          ></div>
+          <div id="photo-stack-controls" class="mt-7 flex items-center justify-center gap-3">
+            <button
+              id="photo-prev-btn"
+              type="button"
+              aria-label="Previous photo"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-brass/50 bg-white/80 text-xl leading-none text-maroon hover:bg-white transition-colors"
+            >
+              &#8249;
+            </button>
+            <div id="photo-dots" class="flex items-center gap-2"></div>
+            <button
+              id="photo-next-btn"
+              type="button"
+              aria-label="Next photo"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-brass/50 bg-white/80 text-xl leading-none text-maroon hover:bg-white transition-colors"
+            >
+              &#8250;
+            </button>
+          </div>
+          <p id="photo-counter" class="text-center text-xs text-inkMuted mt-3"></p>
+        </div>
       </div>
     </div>
   </section>
@@ -1520,47 +1618,210 @@ document.addEventListener('DOMContentLoaded', function () {
         updateMusicButton();
       }
 
+      let photoStackIndex = 0;
+      let photoStackBusy = false;
+
+      function stackCardStyle(depth) {
+        switch (depth) {
+          case 0:
+            return { transform: 'translate3d(0,0,0) rotate(0deg) scale(1)', opacity: '1', z: 30 };
+          case 1:
+            return { transform: 'translate3d(12px,18px,0) rotate(2.4deg) scale(0.95)', opacity: '1', z: 29 };
+          case 2:
+            return { transform: 'translate3d(-12px,32px,0) rotate(-2.6deg) scale(0.9)', opacity: '1', z: 28 };
+          default:
+            return { transform: 'translate3d(0,56px,0) scale(0.82)', opacity: '0', z: 0 };
+        }
+      }
+
+      function positionPhotoStack() {
+        const stack = document.getElementById('photo-stack');
+        if (!stack) return;
+        const cards = stack.children;
+        const total = cards.length;
+        if (!total) return;
+
+        for (let i = 0; i < total; i++) {
+          const relative = ((i - photoStackIndex) % total + total) % total;
+          const style = stackCardStyle(relative);
+          const card = cards[i];
+          card.dataset.depth = String(relative);
+          card.style.transform = style.transform;
+          card.style.opacity = style.opacity;
+          card.style.zIndex = String(style.z);
+          card.style.pointerEvents = relative === 0 ? 'auto' : 'none';
+        }
+
+        const dots = document.getElementById('photo-dots');
+        if (dots) {
+          Array.prototype.forEach.call(dots.children, function (dot, i) {
+            const active = i === photoStackIndex;
+            dot.classList.toggle('bg-maroon', active);
+            dot.classList.toggle('scale-125', active);
+            dot.classList.toggle('bg-brass/20', !active);
+          });
+        }
+
+        const counter = document.getElementById('photo-counter');
+        if (counter && weddingPhotos.length) {
+          counter.textContent = (photoStackIndex + 1) + ' of ' + weddingPhotos.length + ' \u00b7 Swipe or tap for the next memory';
+        }
+      }
+
+      function buildPhotoDots() {
+        const dots = document.getElementById('photo-dots');
+        if (!dots) return;
+        dots.replaceChildren();
+        weddingPhotos.forEach(function (_, i) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'h-2.5 w-2.5 rounded-full border border-brass/60 bg-brass/20 transition-transform';
+          dot.setAttribute('aria-label', `View photo ${i + 1}`);
+          dot.addEventListener('click', function () {
+            if (photoStackBusy || i === photoStackIndex) return;
+            photoStackIndex = i;
+            positionPhotoStack();
+          });
+          dots.appendChild(dot);
+        });
+      }
+
+      function advancePhotoStack(direction) {
+        const stack = document.getElementById('photo-stack');
+        if (!stack || weddingPhotos.length < 2 || photoStackBusy) return;
+        photoStackBusy = true;
+
+        const cards = stack.children;
+        let front = null;
+        for (let i = 0; i < cards.length; i++) {
+          if (cards[i].dataset.depth === '0') {
+            front = cards[i];
+            break;
+          }
+        }
+
+        if (front) {
+          front.style.transition = 'transform 0.34s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.34s ease';
+          front.style.zIndex = '40';
+          front.style.transform = direction > 0
+            ? 'translate3d(-130%,8px,0) rotate(-14deg) scale(0.9)'
+            : 'translate3d(130%,8px,0) rotate(14deg) scale(0.9)';
+          front.style.opacity = '0';
+        }
+
+        window.setTimeout(function () {
+          photoStackIndex = (photoStackIndex + direction + weddingPhotos.length) % weddingPhotos.length;
+          positionPhotoStack();
+          window.setTimeout(function () {
+            photoStackBusy = false;
+          }, 120);
+        }, 300);
+      }
+
+      function setupPhotoStackInteraction() {
+        const stack = document.getElementById('photo-stack');
+        if (!stack || stack.dataset.bound === '1') return;
+        stack.dataset.bound = '1';
+
+        let startX = 0;
+        let startY = 0;
+        let tracking = false;
+        let moved = false;
+        let suppressClick = 0;
+
+        stack.addEventListener('touchstart', function (event) {
+          if (event.touches.length !== 1) return;
+          tracking = true;
+          moved = false;
+          startX = event.touches[0].clientX;
+          startY = event.touches[0].clientY;
+        }, { passive: true });
+
+        stack.addEventListener('touchmove', function (event) {
+          if (!tracking || event.touches.length !== 1) return;
+          const dx = event.touches[0].clientX - startX;
+          const dy = event.touches[0].clientY - startY;
+          if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) moved = true;
+        }, { passive: true });
+
+        stack.addEventListener('touchend', function (event) {
+          if (!tracking) return;
+          tracking = false;
+          suppressClick = Date.now() + 700;
+          const touch = event.changedTouches[0];
+          const dx = touch.clientX - startX;
+          const dy = touch.clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            advancePhotoStack(dx < 0 ? 1 : -1);
+          } else if (!moved) {
+            advancePhotoStack(1);
+          }
+        });
+
+        stack.addEventListener('click', function () {
+          if (Date.now() < suppressClick) return;
+          advancePhotoStack(1);
+        });
+
+        stack.addEventListener('keydown', function (event) {
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            advancePhotoStack(1);
+          } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            advancePhotoStack(-1);
+          }
+        });
+
+        const prevButton = document.getElementById('photo-prev-btn');
+        const nextButton = document.getElementById('photo-next-btn');
+        if (prevButton && prevButton.dataset.bound !== '1') {
+          prevButton.dataset.bound = '1';
+          prevButton.addEventListener('click', function () {
+            advancePhotoStack(-1);
+          });
+        }
+        if (nextButton && nextButton.dataset.bound !== '1') {
+          nextButton.dataset.bound = '1';
+          nextButton.addEventListener('click', function () {
+            advancePhotoStack(1);
+          });
+        }
+      }
+
       function renderWeddingPhotos() {
         const grid = document.getElementById('photo-grid');
         const emptyState = document.getElementById('photo-empty-state');
-        if (!grid || !emptyState) return;
+        const stack = document.getElementById('photo-stack');
+        if (!grid || !emptyState || !stack) return;
 
-        grid.replaceChildren();
-        emptyState.classList.toggle('hidden', weddingPhotos.length > 0);
+        const hasPhotos = weddingPhotos.length > 0;
+        emptyState.classList.toggle('hidden', hasPhotos);
+        grid.classList.toggle('hidden', !hasPhotos);
 
-        weddingPhotos.forEach(function (photo) {
-          const card = document.createElement('article');
-          card.className = 'overflow-hidden rounded-2xl border border-brass/30 bg-parchment/70 shadow-sm';
+        stack.replaceChildren();
+        photoStackIndex = 0;
+        photoStackBusy = false;
+
+        if (!hasPhotos) return;
+
+        weddingPhotos.forEach(function (photo, index) {
+          const card = document.createElement('figure');
+          card.className = 'stack-card';
 
           const image = document.createElement('img');
-          image.className = 'wedding-photo w-full aspect-[3/4] object-cover bg-parchmentDark';
           image.src = photo.src;
           image.alt = photo.name ? `Wedding memory: ${photo.name}` : 'Wedding memory';
-          image.loading = 'lazy';
+          image.loading = index === 0 ? 'eager' : 'lazy';
+          image.draggable = false;
 
-          const previewButton = document.createElement('button');
-          previewButton.type = 'button';
-          previewButton.className = 'photo-preview-button block w-full overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-maroon';
-          previewButton.setAttribute('aria-label', `View ${photo.name || 'wedding photo'}`);
-          previewButton.addEventListener('click', function () {
-            openWeddingPhoto(photo, previewButton);
-          });
-          previewButton.appendChild(image);
-
-          card.append(previewButton);
-
-          if (photo.name) {
-            const footer = document.createElement('div');
-            footer.className = 'p-3';
-            const caption = document.createElement('p');
-            caption.className = 'truncate text-xs text-inkMuted';
-            caption.textContent = photo.name;
-            footer.append(caption);
-            card.append(footer);
-          }
-
-          grid.appendChild(card);
+          card.appendChild(image);
+          stack.appendChild(card);
         });
+
+        buildPhotoDots();
+        setupPhotoStackInteraction();
+        positionPhotoStack();
       }
 
       function openWeddingPhoto(photo, trigger) {
@@ -1635,7 +1896,7 @@ document.addEventListener('DOMContentLoaded', function () {
       function loadGalleryFromFolder() {
         listRepoFolder(GALLERY_DIR).then(function (names) {
           weddingPhotos = names
-            .filter(function (name) { return IMAGE_EXTENSIONS.test(name); })
+            .filter(function (name) { return IMAGE_EXTENSIONS.test(name) && !/ganesh/i.test(name); })
             .sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); })
             .map(function (name) {
               const label = prettyMediaName(name);
@@ -1663,6 +1924,7 @@ document.addEventListener('DOMContentLoaded', function () {
         weddingAudio = new Audio();
         weddingAudio.loop = true;
         weddingAudio.preload = 'metadata';
+        weddingAudio.volume = 0.7;
         weddingAudio.addEventListener('play', updateMusicButton);
         weddingAudio.addEventListener('pause', updateMusicButton);
         weddingAudio.addEventListener('ended', updateMusicButton);
@@ -1676,6 +1938,23 @@ document.addEventListener('DOMContentLoaded', function () {
               weddingAudio.pause();
             }
           });
+        }
+
+        const volumeSlider = document.getElementById('music-volume');
+        const volumeIcon = document.getElementById('music-volume-icon');
+        function applyMusicVolume() {
+          if (!volumeSlider) return;
+          const value = Math.max(0, Math.min(100, Number(volumeSlider.value) || 0));
+          weddingAudio.volume = value / 100;
+          weddingAudio.muted = value === 0;
+          if (volumeIcon) {
+            volumeIcon.textContent = value === 0 ? '\uD83D\uDD07' : value < 50 ? '\uD83D\uDD09' : '\uD83D\uDD0A';
+          }
+        }
+        if (volumeSlider) {
+          volumeSlider.addEventListener('input', applyMusicVolume);
+          volumeSlider.addEventListener('change', applyMusicVolume);
+          applyMusicVolume();
         }
 
         loadGalleryFromFolder();
